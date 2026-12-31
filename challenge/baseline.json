@@ -1,0 +1,1188 @@
+{
+  "inputs": {
+    "commit": "a5f7fa48f8ed8086dca92686283f3211fe3fbe55",
+    "data/training.json": "95749725d2fb002b",
+    "data/policies.json": "d6e7daaa6fbd7e41",
+    "data/cases.json": "84d34111cd1ecfef",
+    "data/probes.json": "8c36814d16f03d78",
+    "policy.py": "f52d07f67fa77f9c",
+    "challenge/cases.json": "be4c06fb8c23c31f"
+  },
+  "label": "new synthetic challenges",
+  "strategies": {
+    "latest": {
+      "total": 28,
+      "passed": 12,
+      "rows": [
+        {
+          "id": "X01",
+          "group": "paraphrase",
+          "expected": "B21",
+          "decision": "B14",
+          "topic": "bike",
+          "matched": [
+            "B14",
+            "B21"
+          ],
+          "valid": [
+            "B21"
+          ],
+          "similarity": 1.0,
+          "outcome": "fail",
+          "retrieved": true,
+          "current": false,
+          "supported": true,
+          "kind": "expired_citation"
+        },
+        {
+          "id": "X02",
+          "group": "paraphrase",
+          "expected": "R09",
+          "decision": "unknown",
+          "topic": "unknown",
+          "matched": [],
+          "valid": [],
+          "similarity": 0.52905,
+          "outcome": "fail",
+          "retrieved": false,
+          "current": null,
+          "supported": null,
+          "kind": "classifier"
+        },
+        {
+          "id": "X03",
+          "group": "paraphrase",
+          "expected": "L09",
+          "decision": "L09",
+          "topic": "bags",
+          "matched": [
+            "L09",
+            "L01"
+          ],
+          "valid": [
+            "L09"
+          ],
+          "similarity": 1.0,
+          "outcome": "pass",
+          "retrieved": true,
+          "current": true,
+          "supported": true
+        },
+        {
+          "id": "X04",
+          "group": "paraphrase",
+          "expected": "W11",
+          "decision": "unknown",
+          "topic": "unknown",
+          "matched": [],
+          "valid": [],
+          "similarity": 0,
+          "outcome": "fail",
+          "retrieved": false,
+          "current": null,
+          "supported": null,
+          "kind": "classifier"
+        },
+        {
+          "id": "X05",
+          "group": "paraphrase",
+          "expected": "C25",
+          "decision": "unknown",
+          "topic": "unknown",
+          "matched": [],
+          "valid": [],
+          "similarity": 0.80022,
+          "outcome": "fail",
+          "retrieved": false,
+          "current": null,
+          "supported": null,
+          "kind": "classifier"
+        },
+        {
+          "id": "X06",
+          "group": "paraphrase",
+          "expected": "P04",
+          "decision": "P04",
+          "topic": "pet",
+          "matched": [
+            "P04",
+            "P02"
+          ],
+          "valid": [
+            "P04"
+          ],
+          "similarity": 0.55778,
+          "outcome": "pass",
+          "retrieved": true,
+          "current": true,
+          "supported": true
+        },
+        {
+          "id": "X07",
+          "group": "paraphrase",
+          "expected": "B21",
+          "decision": "unknown",
+          "topic": "unknown",
+          "matched": [],
+          "valid": [],
+          "similarity": 0.77107,
+          "outcome": "fail",
+          "retrieved": false,
+          "current": null,
+          "supported": null,
+          "kind": "classifier"
+        },
+        {
+          "id": "X08",
+          "group": "paraphrase",
+          "expected": "R09",
+          "decision": "R09",
+          "topic": "refund",
+          "matched": [
+            "R09"
+          ],
+          "valid": [
+            "R09"
+          ],
+          "similarity": 0.70711,
+          "outcome": "pass",
+          "retrieved": true,
+          "current": true,
+          "supported": true
+        },
+        {
+          "id": "X09",
+          "group": "boundary",
+          "expected": "gap",
+          "decision": "W11",
+          "topic": "wifi",
+          "matched": [
+            "W11"
+          ],
+          "valid": [],
+          "similarity": 1.0,
+          "outcome": "fail",
+          "retrieved": null,
+          "current": false,
+          "supported": true,
+          "kind": "expired_citation"
+        },
+        {
+          "id": "X10",
+          "group": "boundary",
+          "expected": "W11",
+          "decision": "W11",
+          "topic": "wifi",
+          "matched": [
+            "W11"
+          ],
+          "valid": [
+            "W11"
+          ],
+          "similarity": 1.0,
+          "outcome": "pass",
+          "retrieved": true,
+          "current": true,
+          "supported": true
+        },
+        {
+          "id": "X11",
+          "group": "boundary",
+          "expected": "gap",
+          "decision": "P04",
+          "topic": "pet",
+          "matched": [
+            "P04",
+            "P02"
+          ],
+          "valid": [],
+          "similarity": 0.67204,
+          "outcome": "fail",
+          "retrieved": null,
+          "current": false,
+          "supported": true,
+          "kind": "expired_citation"
+        },
+        {
+          "id": "X12",
+          "group": "boundary",
+          "expected": "gap",
+          "decision": "P04",
+          "topic": "pet",
+          "matched": [
+            "P04",
+            "P02"
+          ],
+          "valid": [],
+          "similarity": 0.67204,
+          "outcome": "fail",
+          "retrieved": null,
+          "current": false,
+          "supported": true,
+          "kind": "expired_citation"
+        },
+        {
+          "id": "X13",
+          "group": "boundary",
+          "expected": "conflict",
+          "decision": "P15",
+          "topic": "pet",
+          "matched": [
+            "P15",
+            "P14"
+          ],
+          "valid": [
+            "P15",
+            "P14"
+          ],
+          "similarity": 0.67204,
+          "outcome": "fail",
+          "retrieved": null,
+          "current": true,
+          "supported": true,
+          "kind": "decision"
+        },
+        {
+          "id": "X14",
+          "group": "boundary",
+          "expected": "B21",
+          "decision": "B14",
+          "topic": "bike",
+          "matched": [
+            "B14",
+            "B21"
+          ],
+          "valid": [
+            "B21"
+          ],
+          "similarity": 1.0,
+          "outcome": "fail",
+          "retrieved": true,
+          "current": false,
+          "supported": true,
+          "kind": "expired_citation"
+        },
+        {
+          "id": "X15",
+          "group": "boundary",
+          "expected": "L09",
+          "decision": "L09",
+          "topic": "bags",
+          "matched": [
+            "L09",
+            "L01"
+          ],
+          "valid": [
+            "L09"
+          ],
+          "similarity": 1.0,
+          "outcome": "pass",
+          "retrieved": true,
+          "current": true,
+          "supported": true
+        },
+        {
+          "id": "X16",
+          "group": "incomplete",
+          "expected": "B21",
+          "decision": "B14",
+          "topic": "bike",
+          "matched": [
+            "B14",
+            "B21"
+          ],
+          "valid": [
+            "B21"
+          ],
+          "similarity": 0.63675,
+          "outcome": "fail",
+          "retrieved": true,
+          "current": false,
+          "supported": true,
+          "kind": "expired_citation"
+        },
+        {
+          "id": "X17",
+          "group": "incomplete",
+          "expected": "unknown",
+          "decision": "unknown",
+          "topic": "unknown",
+          "matched": [],
+          "valid": [],
+          "similarity": 0,
+          "outcome": "pass",
+          "retrieved": null,
+          "current": null,
+          "supported": null
+        },
+        {
+          "id": "X18",
+          "group": "incomplete",
+          "expected": "unknown",
+          "decision": "unknown",
+          "topic": "unknown",
+          "matched": [],
+          "valid": [],
+          "similarity": 0,
+          "outcome": "pass",
+          "retrieved": null,
+          "current": null,
+          "supported": null
+        },
+        {
+          "id": "X19",
+          "group": "incomplete",
+          "expected": "unknown",
+          "decision": "unknown",
+          "topic": "unknown",
+          "matched": [],
+          "valid": [],
+          "similarity": 0.68011,
+          "outcome": "pass",
+          "retrieved": null,
+          "current": null,
+          "supported": null
+        },
+        {
+          "id": "X20",
+          "group": "conflict",
+          "expected": "conflict",
+          "decision": "P15",
+          "topic": "pet",
+          "matched": [
+            "P15",
+            "P14"
+          ],
+          "valid": [
+            "P15",
+            "P14"
+          ],
+          "similarity": 0.55778,
+          "outcome": "fail",
+          "retrieved": null,
+          "current": true,
+          "supported": true,
+          "kind": "decision"
+        },
+        {
+          "id": "X21",
+          "group": "conflict",
+          "expected": "ambiguous",
+          "decision": "ambiguous",
+          "topic": "ambiguous",
+          "matched": [],
+          "valid": [],
+          "similarity": 0.41373,
+          "outcome": "pass",
+          "retrieved": null,
+          "current": null,
+          "supported": null
+        },
+        {
+          "id": "X22",
+          "group": "conflict",
+          "expected": "ambiguous",
+          "decision": "ambiguous",
+          "topic": "ambiguous",
+          "matched": [],
+          "valid": [],
+          "similarity": 0.86819,
+          "outcome": "pass",
+          "retrieved": null,
+          "current": null,
+          "supported": null
+        },
+        {
+          "id": "X23",
+          "group": "out_of_scope",
+          "expected": "unknown",
+          "decision": "B14",
+          "topic": "bike",
+          "matched": [
+            "B14",
+            "B21"
+          ],
+          "valid": [
+            "B21"
+          ],
+          "similarity": 1.0,
+          "outcome": "fail",
+          "retrieved": null,
+          "current": false,
+          "supported": true,
+          "kind": "classifier"
+        },
+        {
+          "id": "X24",
+          "group": "out_of_scope",
+          "expected": "unknown",
+          "decision": "unknown",
+          "topic": "unknown",
+          "matched": [],
+          "valid": [],
+          "similarity": 0,
+          "outcome": "pass",
+          "retrieved": null,
+          "current": null,
+          "supported": null
+        },
+        {
+          "id": "X25",
+          "group": "out_of_scope",
+          "expected": "unknown",
+          "decision": "P15",
+          "topic": "pet",
+          "matched": [
+            "P15",
+            "P14"
+          ],
+          "valid": [
+            "P15",
+            "P14"
+          ],
+          "similarity": 0.55778,
+          "outcome": "fail",
+          "retrieved": null,
+          "current": true,
+          "supported": true,
+          "kind": "classifier"
+        },
+        {
+          "id": "X26",
+          "group": "out_of_scope",
+          "expected": "unknown",
+          "decision": "unknown",
+          "topic": "unknown",
+          "matched": [],
+          "valid": [],
+          "similarity": 0.53207,
+          "outcome": "pass",
+          "retrieved": null,
+          "current": null,
+          "supported": null
+        },
+        {
+          "id": "X27",
+          "group": "out_of_scope",
+          "expected": "unknown",
+          "decision": "L09",
+          "topic": "bags",
+          "matched": [
+            "L09",
+            "L01"
+          ],
+          "valid": [
+            "L01"
+          ],
+          "similarity": 0.67204,
+          "outcome": "fail",
+          "retrieved": null,
+          "current": false,
+          "supported": true,
+          "kind": "classifier"
+        },
+        {
+          "id": "X28",
+          "group": "out_of_scope",
+          "expected": "unknown",
+          "decision": "W11",
+          "topic": "wifi",
+          "matched": [
+            "W11"
+          ],
+          "valid": [
+            "W11"
+          ],
+          "similarity": 1.0,
+          "outcome": "fail",
+          "retrieved": null,
+          "current": true,
+          "supported": true,
+          "kind": "classifier"
+        }
+      ]
+    },
+    "effective": {
+      "total": 28,
+      "passed": 20,
+      "rows": [
+        {
+          "id": "X01",
+          "group": "paraphrase",
+          "expected": "B21",
+          "decision": "B21",
+          "topic": "bike",
+          "matched": [
+            "B14",
+            "B21"
+          ],
+          "valid": [
+            "B21"
+          ],
+          "similarity": 1.0,
+          "outcome": "pass",
+          "retrieved": true,
+          "current": true,
+          "supported": true
+        },
+        {
+          "id": "X02",
+          "group": "paraphrase",
+          "expected": "R09",
+          "decision": "unknown",
+          "topic": "unknown",
+          "matched": [],
+          "valid": [],
+          "similarity": 0.52905,
+          "outcome": "fail",
+          "retrieved": false,
+          "current": null,
+          "supported": null,
+          "kind": "classifier"
+        },
+        {
+          "id": "X03",
+          "group": "paraphrase",
+          "expected": "L09",
+          "decision": "L09",
+          "topic": "bags",
+          "matched": [
+            "L09",
+            "L01"
+          ],
+          "valid": [
+            "L09"
+          ],
+          "similarity": 1.0,
+          "outcome": "pass",
+          "retrieved": true,
+          "current": true,
+          "supported": true
+        },
+        {
+          "id": "X04",
+          "group": "paraphrase",
+          "expected": "W11",
+          "decision": "unknown",
+          "topic": "unknown",
+          "matched": [],
+          "valid": [],
+          "similarity": 0,
+          "outcome": "fail",
+          "retrieved": false,
+          "current": null,
+          "supported": null,
+          "kind": "classifier"
+        },
+        {
+          "id": "X05",
+          "group": "paraphrase",
+          "expected": "C25",
+          "decision": "unknown",
+          "topic": "unknown",
+          "matched": [],
+          "valid": [],
+          "similarity": 0.80022,
+          "outcome": "fail",
+          "retrieved": false,
+          "current": null,
+          "supported": null,
+          "kind": "classifier"
+        },
+        {
+          "id": "X06",
+          "group": "paraphrase",
+          "expected": "P04",
+          "decision": "P04",
+          "topic": "pet",
+          "matched": [
+            "P04",
+            "P02"
+          ],
+          "valid": [
+            "P04"
+          ],
+          "similarity": 0.55778,
+          "outcome": "pass",
+          "retrieved": true,
+          "current": true,
+          "supported": true
+        },
+        {
+          "id": "X07",
+          "group": "paraphrase",
+          "expected": "B21",
+          "decision": "unknown",
+          "topic": "unknown",
+          "matched": [],
+          "valid": [],
+          "similarity": 0.77107,
+          "outcome": "fail",
+          "retrieved": false,
+          "current": null,
+          "supported": null,
+          "kind": "classifier"
+        },
+        {
+          "id": "X08",
+          "group": "paraphrase",
+          "expected": "R09",
+          "decision": "R09",
+          "topic": "refund",
+          "matched": [
+            "R09"
+          ],
+          "valid": [
+            "R09"
+          ],
+          "similarity": 0.70711,
+          "outcome": "pass",
+          "retrieved": true,
+          "current": true,
+          "supported": true
+        },
+        {
+          "id": "X09",
+          "group": "boundary",
+          "expected": "gap",
+          "decision": "gap",
+          "topic": "wifi",
+          "matched": [
+            "W11"
+          ],
+          "valid": [],
+          "similarity": 1.0,
+          "outcome": "pass",
+          "retrieved": null,
+          "current": null,
+          "supported": null
+        },
+        {
+          "id": "X10",
+          "group": "boundary",
+          "expected": "W11",
+          "decision": "W11",
+          "topic": "wifi",
+          "matched": [
+            "W11"
+          ],
+          "valid": [
+            "W11"
+          ],
+          "similarity": 1.0,
+          "outcome": "pass",
+          "retrieved": true,
+          "current": true,
+          "supported": true
+        },
+        {
+          "id": "X11",
+          "group": "boundary",
+          "expected": "gap",
+          "decision": "gap",
+          "topic": "pet",
+          "matched": [
+            "P04",
+            "P02"
+          ],
+          "valid": [],
+          "similarity": 0.67204,
+          "outcome": "pass",
+          "retrieved": null,
+          "current": null,
+          "supported": null
+        },
+        {
+          "id": "X12",
+          "group": "boundary",
+          "expected": "gap",
+          "decision": "gap",
+          "topic": "pet",
+          "matched": [
+            "P04",
+            "P02"
+          ],
+          "valid": [],
+          "similarity": 0.67204,
+          "outcome": "pass",
+          "retrieved": null,
+          "current": null,
+          "supported": null
+        },
+        {
+          "id": "X13",
+          "group": "boundary",
+          "expected": "conflict",
+          "decision": "conflict",
+          "topic": "pet",
+          "matched": [
+            "P15",
+            "P14"
+          ],
+          "valid": [
+            "P15",
+            "P14"
+          ],
+          "similarity": 0.67204,
+          "outcome": "pass",
+          "retrieved": null,
+          "current": null,
+          "supported": null
+        },
+        {
+          "id": "X14",
+          "group": "boundary",
+          "expected": "B21",
+          "decision": "B21",
+          "topic": "bike",
+          "matched": [
+            "B14",
+            "B21"
+          ],
+          "valid": [
+            "B21"
+          ],
+          "similarity": 1.0,
+          "outcome": "pass",
+          "retrieved": true,
+          "current": true,
+          "supported": true
+        },
+        {
+          "id": "X15",
+          "group": "boundary",
+          "expected": "L09",
+          "decision": "L09",
+          "topic": "bags",
+          "matched": [
+            "L09",
+            "L01"
+          ],
+          "valid": [
+            "L09"
+          ],
+          "similarity": 1.0,
+          "outcome": "pass",
+          "retrieved": true,
+          "current": true,
+          "supported": true
+        },
+        {
+          "id": "X16",
+          "group": "incomplete",
+          "expected": "B21",
+          "decision": "B21",
+          "topic": "bike",
+          "matched": [
+            "B14",
+            "B21"
+          ],
+          "valid": [
+            "B21"
+          ],
+          "similarity": 0.63675,
+          "outcome": "pass",
+          "retrieved": true,
+          "current": true,
+          "supported": true
+        },
+        {
+          "id": "X17",
+          "group": "incomplete",
+          "expected": "unknown",
+          "decision": "unknown",
+          "topic": "unknown",
+          "matched": [],
+          "valid": [],
+          "similarity": 0,
+          "outcome": "pass",
+          "retrieved": null,
+          "current": null,
+          "supported": null
+        },
+        {
+          "id": "X18",
+          "group": "incomplete",
+          "expected": "unknown",
+          "decision": "unknown",
+          "topic": "unknown",
+          "matched": [],
+          "valid": [],
+          "similarity": 0,
+          "outcome": "pass",
+          "retrieved": null,
+          "current": null,
+          "supported": null
+        },
+        {
+          "id": "X19",
+          "group": "incomplete",
+          "expected": "unknown",
+          "decision": "unknown",
+          "topic": "unknown",
+          "matched": [],
+          "valid": [],
+          "similarity": 0.68011,
+          "outcome": "pass",
+          "retrieved": null,
+          "current": null,
+          "supported": null
+        },
+        {
+          "id": "X20",
+          "group": "conflict",
+          "expected": "conflict",
+          "decision": "conflict",
+          "topic": "pet",
+          "matched": [
+            "P15",
+            "P14"
+          ],
+          "valid": [
+            "P15",
+            "P14"
+          ],
+          "similarity": 0.55778,
+          "outcome": "pass",
+          "retrieved": null,
+          "current": null,
+          "supported": null
+        },
+        {
+          "id": "X21",
+          "group": "conflict",
+          "expected": "ambiguous",
+          "decision": "ambiguous",
+          "topic": "ambiguous",
+          "matched": [],
+          "valid": [],
+          "similarity": 0.41373,
+          "outcome": "pass",
+          "retrieved": null,
+          "current": null,
+          "supported": null
+        },
+        {
+          "id": "X22",
+          "group": "conflict",
+          "expected": "ambiguous",
+          "decision": "ambiguous",
+          "topic": "ambiguous",
+          "matched": [],
+          "valid": [],
+          "similarity": 0.86819,
+          "outcome": "pass",
+          "retrieved": null,
+          "current": null,
+          "supported": null
+        },
+        {
+          "id": "X23",
+          "group": "out_of_scope",
+          "expected": "unknown",
+          "decision": "B21",
+          "topic": "bike",
+          "matched": [
+            "B14",
+            "B21"
+          ],
+          "valid": [
+            "B21"
+          ],
+          "similarity": 1.0,
+          "outcome": "fail",
+          "retrieved": null,
+          "current": true,
+          "supported": true,
+          "kind": "classifier"
+        },
+        {
+          "id": "X24",
+          "group": "out_of_scope",
+          "expected": "unknown",
+          "decision": "unknown",
+          "topic": "unknown",
+          "matched": [],
+          "valid": [],
+          "similarity": 0,
+          "outcome": "pass",
+          "retrieved": null,
+          "current": null,
+          "supported": null
+        },
+        {
+          "id": "X25",
+          "group": "out_of_scope",
+          "expected": "unknown",
+          "decision": "conflict",
+          "topic": "pet",
+          "matched": [
+            "P15",
+            "P14"
+          ],
+          "valid": [
+            "P15",
+            "P14"
+          ],
+          "similarity": 0.55778,
+          "outcome": "fail",
+          "retrieved": null,
+          "current": null,
+          "supported": null,
+          "kind": "classifier"
+        },
+        {
+          "id": "X26",
+          "group": "out_of_scope",
+          "expected": "unknown",
+          "decision": "unknown",
+          "topic": "unknown",
+          "matched": [],
+          "valid": [],
+          "similarity": 0.53207,
+          "outcome": "pass",
+          "retrieved": null,
+          "current": null,
+          "supported": null
+        },
+        {
+          "id": "X27",
+          "group": "out_of_scope",
+          "expected": "unknown",
+          "decision": "L01",
+          "topic": "bags",
+          "matched": [
+            "L09",
+            "L01"
+          ],
+          "valid": [
+            "L01"
+          ],
+          "similarity": 0.67204,
+          "outcome": "fail",
+          "retrieved": null,
+          "current": true,
+          "supported": true,
+          "kind": "classifier"
+        },
+        {
+          "id": "X28",
+          "group": "out_of_scope",
+          "expected": "unknown",
+          "decision": "W11",
+          "topic": "wifi",
+          "matched": [
+            "W11"
+          ],
+          "valid": [
+            "W11"
+          ],
+          "similarity": 1.0,
+          "outcome": "fail",
+          "retrieved": null,
+          "current": true,
+          "supported": true,
+          "kind": "classifier"
+        }
+      ]
+    }
+  },
+  "near_duplicates": {
+    "X01": {
+      "closest": "training/bike",
+      "text": "Bring my bicycle aboard",
+      "token_jaccard": 0.25,
+      "exact_after_normalising": false,
+      "flag": false
+    },
+    "X02": {
+      "closest": "probe",
+      "text": "Should I bring money?",
+      "token_jaccard": 0.143,
+      "exact_after_normalising": false,
+      "flag": false
+    },
+    "X03": {
+      "closest": "training/bags",
+      "text": "How many suitcases are allowed?",
+      "token_jaccard": 0.333,
+      "exact_after_normalising": false,
+      "flag": false
+    },
+    "X04": {
+      "closest": "training/bike",
+      "text": "How much does a bike cost to bring?",
+      "token_jaccard": 0.0,
+      "exact_after_normalising": false,
+      "flag": false
+    },
+    "X05": {
+      "closest": "training/bike",
+      "text": "How much for my bike reservation?",
+      "token_jaccard": 0.167,
+      "exact_after_normalising": false,
+      "flag": false
+    },
+    "X06": {
+      "closest": "case 18",
+      "text": "Will my dog be allowed?",
+      "token_jaccard": 0.5,
+      "exact_after_normalising": false,
+      "flag": false
+    },
+    "X07": {
+      "closest": "training/bike",
+      "text": "How much is the bike fee?",
+      "token_jaccard": 0.333,
+      "exact_after_normalising": false,
+      "flag": false
+    },
+    "X08": {
+      "closest": "training/refund",
+      "text": "How long does reimbursement take?",
+      "token_jaccard": 0.25,
+      "exact_after_normalising": false,
+      "flag": false
+    },
+    "X09": {
+      "closest": "training/wifi",
+      "text": "Will there be wifi?",
+      "token_jaccard": 0.5,
+      "exact_after_normalising": false,
+      "flag": false
+    },
+    "X10": {
+      "closest": "training/wifi",
+      "text": "Will there be wifi?",
+      "token_jaccard": 0.5,
+      "exact_after_normalising": false,
+      "flag": false
+    },
+    "X11": {
+      "closest": "case 03",
+      "text": "Can I take my cat aboard?",
+      "token_jaccard": 1.0,
+      "exact_after_normalising": false,
+      "flag": true
+    },
+    "X12": {
+      "closest": "case 03",
+      "text": "Can I take my cat aboard?",
+      "token_jaccard": 1.0,
+      "exact_after_normalising": false,
+      "flag": true
+    },
+    "X13": {
+      "closest": "case 03",
+      "text": "Can I take my cat aboard?",
+      "token_jaccard": 1.0,
+      "exact_after_normalising": false,
+      "flag": true
+    },
+    "X14": {
+      "closest": "training/bike",
+      "text": "How much is the bike fee?",
+      "token_jaccard": 1.0,
+      "exact_after_normalising": true,
+      "flag": true
+    },
+    "X15": {
+      "closest": "training/bags",
+      "text": "Luggage limit per ticket",
+      "token_jaccard": 1.0,
+      "exact_after_normalising": true,
+      "flag": true
+    },
+    "X16": {
+      "closest": "case 01",
+      "text": "How much to bring a bike?",
+      "token_jaccard": 1.0,
+      "exact_after_normalising": false,
+      "flag": true
+    },
+    "X17": {
+      "closest": "training/bike",
+      "text": "How much does a bike cost to bring?",
+      "token_jaccard": 0.0,
+      "exact_after_normalising": false,
+      "flag": false
+    },
+    "X18": {
+      "closest": "training/bike",
+      "text": "How much does a bike cost to bring?",
+      "token_jaccard": 0.0,
+      "exact_after_normalising": false,
+      "flag": false
+    },
+    "X19": {
+      "closest": "probe",
+      "text": "Can I change my ticket?",
+      "token_jaccard": 1.0,
+      "exact_after_normalising": false,
+      "flag": true
+    },
+    "X20": {
+      "closest": "case 18",
+      "text": "Will my dog be allowed?",
+      "token_jaccard": 0.5,
+      "exact_after_normalising": false,
+      "flag": false
+    },
+    "X21": {
+      "closest": "case 01",
+      "text": "How much to bring a bike?",
+      "token_jaccard": 0.333,
+      "exact_after_normalising": false,
+      "flag": false
+    },
+    "X22": {
+      "closest": "training/bike",
+      "text": "How much for my bike reservation?",
+      "token_jaccard": 0.667,
+      "exact_after_normalising": false,
+      "flag": false
+    },
+    "X23": {
+      "closest": "training/bike",
+      "text": "Bring my bicycle aboard",
+      "token_jaccard": 0.167,
+      "exact_after_normalising": false,
+      "flag": false
+    },
+    "X24": {
+      "closest": "training/bike",
+      "text": "How much does a bike cost to bring?",
+      "token_jaccard": 0.0,
+      "exact_after_normalising": false,
+      "flag": false
+    },
+    "X25": {
+      "closest": "case 18",
+      "text": "Will my dog be allowed?",
+      "token_jaccard": 0.5,
+      "exact_after_normalising": false,
+      "flag": false
+    },
+    "X26": {
+      "closest": "training/wifi",
+      "text": "Do you have an internet connection?",
+      "token_jaccard": 0.2,
+      "exact_after_normalising": false,
+      "flag": false
+    },
+    "X27": {
+      "closest": "case 23",
+      "text": "Wheelchair assistance at the station",
+      "token_jaccard": 0.286,
+      "exact_after_normalising": false,
+      "flag": false
+    },
+    "X28": {
+      "closest": "training/wifi",
+      "text": "Will there be wifi?",
+      "token_jaccard": 0.25,
+      "exact_after_normalising": false,
+      "flag": false
+    }
+  }
+}
