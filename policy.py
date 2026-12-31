@@ -26,14 +26,25 @@ ANCHORS = {
     "change": "change rebook changing switch amend reschedule move",
     "wifi": "wifi internet wireless",
 }
+# Context words include stop words (e.g. "train" and "ticket"). They can
+# disambiguate a verb without contributing to its similarity score.
+REQUIRES = {
+    word: "booking bookings ticket tickets train trains departure date reservation reservations".split()
+    for word in ("change", "changing", "switch", "amend", "move")
+}
+REQUIRES["money"] = ["back", "return", "returned"]
 
 
 def load(name):
     return json.loads((ROOT / "data" / (name + ".json")).read_text(encoding="utf8"))
 
 
+def words_in(text):
+    return re.findall("[a-z]+", re.sub(r"wi[- ‐‑]fi", "wifi", text.lower()))
+
+
 def tokens(text):
-    words = re.findall("[a-z]+", re.sub(r"wi[- ‐‑]fi", "wifi", text.lower()))
+    words = words_in(text)
     return sorted({ALIASES.get(w, w) for w in words if len(w) > 1 and w not in STOP})
 
 
@@ -46,6 +57,7 @@ def train(rows):
     weights = {w: (1 + log((1 + len(examples)) / (1 + n))) ** 2 for w, n in sorted(counts.items())}
     return {"examples": examples, "weights": weights, "stop": sorted(STOP),
             "aliases": ALIASES, "anchors": {key: val.split() for key, val in ANCHORS.items()},
+            "requires": REQUIRES,
             "threshold": MIN_SIMILARITY, "margin": MIN_GAP}
 
 
@@ -61,7 +73,10 @@ def classify(question, model):
     ranks = sorted(scores.items(), key=lambda pair: (-pair[1], pair[0]))
     topic, best = ranks[0]
     # Shared words such as "free" and "reserve" alone are not evidence of a topic.
-    topics = {k for k, words in model["anchors"].items() if terms.intersection(words)}
+    context = set(words_in(question))
+    evidence = {term for term in terms if term not in model["requires"]
+                or context.intersection(model["requires"][term])}
+    topics = {k for k, words in model["anchors"].items() if evidence.intersection(words)}
     if len(topics) > 1:
         return "ambiguous", ranks
     if topic not in topics or best < model["threshold"]:

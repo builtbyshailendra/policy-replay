@@ -100,6 +100,24 @@ class CheckPolicy(unittest.TestCase):
         for text, expected in [("bikes", "B21"), ("bag", "L11"), ("Wi‑Fi", "W11")]:
             self.assertEqual(self.run_case(1, question=text)["decision"], expected)
 
+    def test_shared_language_probes(self):
+        for question, expected in load("probes"):
+            with self.subTest(question=question):
+                answer = self.run_case(1, question=question)
+                self.assertEqual(answer["decision"], expected)
+                if expected in ("unknown", "ambiguous"):
+                    self.assertIsNone(answer["quote"])
+
+    def test_each_missing_policy_blocks_release(self):
+        for doc in self.catalog:
+            report = compare(self.cases, self.rows, self.model, "effective", missing=[doc])
+            self.assertEqual(report["gate"], "hold", doc)
+
+    def test_unknown_fault_ids_are_rejected(self):
+        for fault in (dict(timeout=["99"]), dict(missing=["abc"])):
+            with self.assertRaisesRegex(ValueError, "unknown fault"):
+                compare(self.cases, self.rows, self.model, "effective", **fault)
+
     def test_a_trace_must_explain_the_decision(self):
         for i, updates in [(1, {"topic":"pet"}), (1, {"valid":[]}), (2, {"matched":[], "valid":[]})]:
             pred = self.run_case(i) | updates

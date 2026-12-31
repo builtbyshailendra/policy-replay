@@ -22,6 +22,10 @@ button:hover{background:#e3eed8}button:focus-visible,input:focus-visible,select:
 .presets{display:flex;gap:7px;flex-wrap:wrap;margin:21px 0 18px}
 .presets button{border-radius:18px;font-size:14px;padding:6px 14px;background:transparent}
 .presets button:hover,.presets [aria-pressed=true]{color:white;background:var(--night);border-color:var(--night)}
+.desk-meta {display:flex;align-items:center;justify-content:space-between;gap:0 16px;flex-wrap:wrap}
+#permalink {font-size:14px;color:var(--night);padding:12px 0;text-underline-offset:3px}
+#why:empty,.desk-meta [hidden] {display:none}
+@media (pointer:coarse){.presets button,nav a{min-height:44px}nav a{display:inline-flex;align-items:center}}
 form{display:grid;grid-template-columns:minmax(160px,1fr) 135px 183px 155px;align-items:end;gap:13px}
 label{font-size:14px;font-weight:700}.action{background:var(--night);color:white;border:0;height:46px}.action:hover{background:#206551}
 .action span{color:var(--lime);margin-left:6px}#intent{margin:16px 0}

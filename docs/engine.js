@@ -17,7 +17,9 @@ function makeEngine({model, policies, cases}) {
     }
     const ranked = [...scores.entries()].sort((a,b) => b[1] - a[1] || a[0].localeCompare(b[0]));
     const [[top, similarity], [, runner]] = ranked;
-    const topics=Object.keys(model.anchors).filter(k=>model.anchors[k].some(w=>terms.has(w)));
+    const evidence=new Set([...terms].filter(w=>!Object.hasOwn(model.requires,w) ||
+      model.requires[w].some(context=>words.includes(context))));
+    const topics=Object.keys(model.anchors).filter(k=>model.anchors[k].some(w=>evidence.has(w)));
     if (topics.length > 1) return {topic:"ambiguous", similarity};
     if (!topics.includes(top) || similarity < model.threshold) return {topic:"unknown", similarity};
     return {topic:similarity - runner < model.margin ? "ambiguous" : top, similarity};

@@ -10,6 +10,8 @@
 
 ## Try it in a minute
 
+Use **Link to this example** to share a built-in case, such as [two conflicting rules](https://builtbyshailendra.github.io/policy-replay/#case-02). Only the public case ID appears in the link. Editing a question clears the previous quote until you compare again.
+
 1. Change the Coast journey from 12 June to 31 May 2026. Both strategies now find the same fare. The old rule was indexed again after its replacement.
 2. Choose **Conflicting rules**. Two policies apply to the same route on the same date. Only a human can resolve which to trust.
 3. Under **Test suite**, hide B21. Two questions lose their required source. Simulate a timeout and download the report. You can still see every missing execution.
@@ -17,6 +19,8 @@
 ## What the system does
 
 A small supervised text classifier fits a vocabulary and inverse document frequencies on [58 labeled questions](data/training.json). It normalizes common variants, compares binary TF-IDF vectors by cosine similarity, then chooses the nearest example per class. A low score, near tie, missing topic word or multiple topics triggers a handoff. The [browser](docs/engine.js) runs the model locally with the same weights as Python. There is no remote inference call.
+
+Some words need context. “Can I switch seats?” and “Can I switch trains?” look similar to the classifier. Only the second question has enough evidence for the booking policy. Both engines run the same [16 language probes](data/probes.json) to check cases like this. These development checks are separate from the 24 scored cases.
 
 Both strategies see the same available [16 records](data/policies.json). The baseline picks the most recently indexed match. The candidate filters the same route and topic by **start ≤ travel date < end**, then requires exactly one applicable record. Both quote the chosen source verbatim. This is extractive retrieval. The archive represents what is available today for a retrospective question. Answering what the operator could have known on a particular past date would additionally require publication times.
 

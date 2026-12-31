@@ -26,11 +26,25 @@ with sync_playwright() as p:
             assert tab.evaluate("document.documentElement.scrollWidth") <= width, (width, i)
     assert "£5" in tab.locator("#answers .bad").inner_text()
     assert "£9" in tab.locator("#answers .good").inner_text()
+    base_url = tab.url.split("#")[0]
+    tab.goto(base_url+"#case-02")
+    tab.wait_for_selector('[data-case="02"][aria-pressed="true"]')
+    assert tab.locator("#permalink").get_attribute("href") == "#case-02"
+    tab.locator('[data-case="01"]').click()
+    assert tab.url.endswith("#desk")
+    tab.locator("#question").fill("   ")
+    assert not tab.locator("#answers .ticket").count()
+    assert tab.locator("#permalink").is_hidden() and tab.locator("#sources").is_hidden()
+    tab.locator('[data-case="01"]').click()
+    tab.locator("#day").fill("2030-01-01")
+    assert not tab.locator("#answers .ticket").count()
     tab.locator("#day").fill("2026-05-31")
     tab.locator(".action").click()
     assert tab.locator("#answers .good").count() == 2
     tab.locator("#question").fill("Can I reserve a seat?")
+    assert not tab.locator("#answers .ticket").count()
     tab.locator(".action").click()
+    assert tab.locator("#permalink").is_hidden() and "seat" not in tab.url
     assert tab.locator("#answers .hold").count() == 2
     tab.locator("#only").check()
     assert tab.locator(".case").count() == 8

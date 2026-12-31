@@ -1,0 +1,18 @@
+[
+  ["Should I bring money?", "unknown"],
+  ["I lost my money", "unknown"],
+  ["Can I get my money back?", "R06"],
+  ["Can you return my money?", "R06"],
+  ["Can I switch seats?", "unknown"],
+  ["How late can I switch trains?", "C19"],
+  ["Move my seat", "unknown"],
+  ["Move my booking", "C19"],
+  ["Do I need spare change?", "unknown"],
+  ["Can I change my ticket?", "C19"],
+  ["Can I rebook?", "C19"],
+  ["How much is a bicycle space?", "B21"],
+  ["Is a bag included?", "L11"],
+  ["Can I use Wi Fi?", "W11"],
+  ["Can I bring cats?", "P04"],
+  ["Bring bikes plus two cats", "ambiguous"]
+]

@@ -34,10 +34,30 @@ function explain(a,b) {
   const first=app.types.get(a.decision), second=app.types.get(b.decision);
   return first.id+" was indexed more recently, but "+second.id+" covers the travel date. The first answer quotes a real source that does not apply to this journey.";
 }
+function resetExampleLink(match) {
+  if(location.hash.startsWith("#case-") && location.hash!=="#case-"+match?.id) {
+    history.replaceState(null,"","#desk");
+  }
+}
+function clearDesk() {
+  resetExampleLink();
+  for (const id of ["answers","why","history","count"]) $(id).replaceChildren();
+  for (const btn of examples) btn.setAttribute("aria-pressed","false");
+  $("sources").hidden=true;
+  $("permalink").hidden=true;
+  $("intent").textContent=$("query").checkValidity()
+    ? "Select Compare to check this question."
+    : "Enter a question and a travel date from 2025 through 2027.";
+}
 function renderDesk() {
-  if (!$("query").checkValidity() || !$("question").value.trim()) return;
+  if (!$("query").checkValidity() || !$("question").value.trim()) return clearDesk();
   const q={question:$("question").value.trim(),line:$("line").value,date:$("day").value};
   const a=app.decide(q,"latest"), b=app.decide(q);
+  $("sources").hidden=false;
+  const match=replay.cases.find(c=>c.question===q.question && c.date===q.date && c.line===q.line);
+  resetExampleLink(match);
+  $("permalink").hidden=!match;
+  if(match) $("permalink").href="#case-"+match.id;
   for (const btn of examples) {
     const c=replay.cases.find(r=>r.id===btn.dataset.case);
     btn.setAttribute("aria-pressed",String(q.question===c.question && q.line===c.line && q.date===c.date));
@@ -59,7 +79,11 @@ function preset(id) {
 }
 examples.forEach(btn=>btn.onclick=()=>preset(btn.dataset.case));
 $("query").onsubmit=e=>{e.preventDefault();renderDesk();};
-$("question").oninput=()=>{ $("question").setCustomValidity($("question").value.trim() ? "" : "Enter a question."); };
+$("question").oninput=()=>{
+  $("question").setCustomValidity($("question").value.trim() ? "" : "Enter a question.");
+  clearDesk();
+};
+$("day").oninput=clearDesk;
 $("line").onchange=renderDesk; $("day").onchange=renderDesk;
 function reportCard(report, name) {
   return '<article class="ticket '+tone(report.gate)+'"><div class="body"><div class="status">'+name+
@@ -99,4 +123,14 @@ $("export").onclick=()=>{
   const a=document.createElement("a"); a.href=uri; a.download="policy-replay-report.json"; a.click();
   setTimeout(()=>URL.revokeObjectURL(uri),1000);
 };
-preset("01"); renderReports();
+// Deep links name public fixtures only. Never serialize passenger input into a URL.
+function openExample() {
+  const c=replay.cases.find(t=>location.hash==="#case-"+t.id);
+  if(!c) return false;
+  preset(c.id);
+  $("desk").scrollIntoView();
+  return true;
+}
+window.addEventListener("hashchange",openExample);
+if(!openExample()) preset("01");
+renderReports();
