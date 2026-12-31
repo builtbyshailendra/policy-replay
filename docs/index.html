@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Policy Replay · Which rule applied that day?</title>
+<meta name="description" content="Test a rail support assistant against dated sources. Compare two retrieval strategies, trace the citation, and break the release gate in your browser.">
+<meta name="theme-color" content="#123e3c">
+<meta property="og:image" content="https://builtbyshailendra.github.io/policy-replay/preview.png">
+<link rel="stylesheet" href="style.css">
+<header>
+  <div class="bar wrap">
+    <a class="brand" href="./"><svg viewBox="0 0 38 38" aria-hidden="true"><path d="M5 6h13a9 9 0 0 1 0 18H7m0-12h11a3 3 0 0 1 0 6H5m17 6 10 8H22l-8-7" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="3.5"/></svg>Policy Replay</a>
+    <nav aria-label="Project"><a href="#desk">Try a question</a><a href="#audit">Test suite</a><a href="https://github.com/builtbyshailendra/policy-replay">Source ↗</a></nav>
+  </div>
+  <div class="hero wrap">
+    <div><div class="label"><span class="beacon"></span>Applied AI &nbsp; / &nbsp; Support desk</div>
+    <h1>Which rule applied<br> <em>that day?</em></h1>
+    <p>A support bot found a real bicycle fare. It was four pounds too low. Follow the citation and see why.</p></div>
+    <img src="rail.svg" alt="A cream and orange train crosses a high bridge at sunset." width="576" height="296">
+  </div>
+</header>
+<main class="wrap">
+  <section id="desk" aria-labelledby="desk-title">
+    <div class="section"><h2 id="desk-title">Replay a request</h2><span class="eyebrow">Juniper Rail &nbsp; · &nbsp; Fictional data</span></div>
+    <div class="presets" aria-label="Examples">
+      <button data-case="01">Fare change</button><button data-case="02">Conflicting rules</button><button data-case="03">Policy gap</button><button data-case="04">Unknown question</button><button data-case="06">Future rule</button><button data-case="22">Two requests</button>
+    </div>
+    <form id="query">
+      <label>Passenger question<input id="question" type="text" maxlength="220" required value="How much to bring a bike?" autocomplete="off"></label>
+      <label>Route<select id="line"><option>Coast</option><option>Summit</option></select></label>
+      <label>Travel date<input required id="day" type="date" min="2025-01-01" max="2027-12-31" value="2026-06-12"></label>
+      <button class="action" type="submit">Compare <span>→</span></button>
+    </form>
+    <div class="small" id="intent"></div>
+    <div id="answers" aria-live="polite"></div>
+    <div id="why"></div>
+    <details id="sources" open><summary>Source history <span id="count"></span></summary><div id="history"></div></details>
+    <p class="note">Try another question about bikes, pets, bags, refunds, changes or Wi-Fi. A small classifier matches words to one topic and quotes a record verbatim. Unfamiliar phrasing can fool it. Questions stay in this tab.</p>
+  </section>
+  <section id="audit" aria-labelledby="audit-title">
+    <div class="label"><span class="beacon"></span>Release check &nbsp; / &nbsp; 24 fixtures</div>
+    <div class="section"><h2 id="audit-title">Would you ship it?</h2><button class="download" id="export">Download report ↓</button></div>
+    <p>Compare both strategies on the same 24 examples. Remove the current fare or simulate a timeout for the first request to see what stops a release.</p>
+    <div class="switches"><label><input id="omit" type="checkbox"> Hide source B21</label><label><input id="timeout" type="checkbox"> Time out case 01</label></div>
+    <div id="reports" aria-live="polite"></div>
+    <div id="reason"></div>
+    <div class="section thin"><h3>Case log</h3><label class="small"><input id="only" type="checkbox"> Only differences</label></div>
+    <div id="traces"></div>
+    <p class="note">The baseline uses the last indexed record for the topic and route. The candidate uses the travel date and requires one applicable source. The same frozen examples were used during development. These scores measure regression behavior, not accuracy on real passengers.</p>
+  </section>
+  <details id="method"><summary>How the experiment works</summary>
+    <ol><li>A nearest-neighbor model learns word weights from 58 labeled questions. It matches the new question using TF-IDF cosine similarity. A topic word must also be present, so “free” alone cannot trigger a Wi-Fi answer.</li>
+    <li>The retriever filters the 16 records by route and topic. It compares an archive sorted by indexing date with one filtered by travel date. The start date counts and the end date does not. This models a retrospective lookup using today's archive.</li>
+    <li>Low similarity, mixed requests, conflicting rules and gaps go to a person. The grader checks retrieval, validity, exact quotation and the expected source or reason for holding the answer.</li>
+    <li>A release needs all 24 cases to pass. Missing executions stay in the denominator and mark the run incomplete. Fault switches affect the release check only.</li></ol>
+  </details>
+</main>
+<footer class="wrap"><a href="https://builtbyshailendra.github.io/">Shailendra Singh &nbsp; ↗</a><a href="https://github.com/builtbyshailendra/policy-replay">Reproduce the experiment ↗</a></footer>
+<noscript>Enable JavaScript to run the local retrieval experiment.</noscript>
+<script src="bundle.js"></script><script src="engine.js"></script><script src="app.js"></script>
+</html>

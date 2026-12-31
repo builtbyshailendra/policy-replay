@@ -1,0 +1,72 @@
+{
+  "bike": [
+    "How much does a bike cost to bring?",
+    "Bring my bicycle aboard",
+    "What fee applies to a pushbike?",
+    "Taking a cycle on the train",
+    "How much for my bike reservation?",
+    "Price of bicycle transport",
+    "Carry my bike with me",
+    "How much is the bike fee?",
+    "Can I bring a bicycle?",
+    "Reserve a bicycle space",
+    "Book a space for my cycle",
+    "Cost to transport a bike"
+  ],
+  "refund": [
+    "When will my refund arrive?",
+    "Getting money back after cancellation",
+    "How long until I see the refund?",
+    "Refund processing time",
+    "How soon do you return my money?",
+    "How many days for a refund?",
+    "I need a refund",
+    "Money back on my card",
+    "What is the refund window?",
+    "How long does reimbursement take?"
+  ],
+  "bags": [
+    "Luggage allowance for passengers",
+    "How many suitcases are allowed?",
+    "How many pieces of baggage?",
+    "Bags per traveller",
+    "Suitcase allowance",
+    "How much luggage can I take?",
+    "Maximum number of bags",
+    "Luggage limit per ticket",
+    "Can I take two suitcases?"
+  ],
+  "pet": [
+    "Can my dog come along?",
+    "Pets on board",
+    "Bringing a cat with me",
+    "Travelling with a pet",
+    "Rules for travelling with dogs",
+    "Do you allow pets?",
+    "Are cats permitted?",
+    "What is your pet policy?"
+  ],
+  "change": [
+    "Change my departure time",
+    "Can I rebook for a different day?",
+    "Deadline for changing tickets",
+    "Can I switch trains?",
+    "How late can I change my train?",
+    "Move a booking to another time",
+    "How long before departure can I rebook?",
+    "Change my booking",
+    "Amend my ticket date",
+    "Can I reschedule my ticket?"
+  ],
+  "wifi": [
+    "Is there Wi-Fi on board?",
+    "Internet access on the train",
+    "Do you have wireless internet?",
+    "Free WiFi for passengers",
+    "Do you have an internet connection?",
+    "Does my ticket include Wi-Fi?",
+    "Will there be wifi?",
+    "Wireless network available?",
+    "Is wi-fi free?"
+  ]
+}

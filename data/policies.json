@@ -1,0 +1,146 @@
+[
+  {
+    "id": "B14",
+    "line": "Coast",
+    "topic": "bike",
+    "from": "2025-01-01",
+    "to": "2026-06-01",
+    "indexed": "2026-06-10",
+    "text": "A bicycle space costs £5. Reserve before boarding."
+  },
+  {
+    "id": "B21",
+    "line": "Coast",
+    "topic": "bike",
+    "from": "2026-06-01",
+    "to": null,
+    "indexed": "2026-05-15",
+    "text": "A bicycle space costs £9. Reserve before boarding."
+  },
+  {
+    "id": "B08",
+    "line": "Summit",
+    "topic": "bike",
+    "from": "2025-01-01",
+    "to": null,
+    "indexed": "2026-04-11",
+    "text": "A bicycle space costs £3 on Summit trains."
+  },
+  {
+    "id": "R03",
+    "line": "Coast",
+    "topic": "refund",
+    "from": "2025-01-01",
+    "to": "2026-03-15",
+    "indexed": "2026-03-19",
+    "text": "Allow 10 business days for a refund to your card."
+  },
+  {
+    "id": "R06",
+    "line": "Coast",
+    "topic": "refund",
+    "from": "2026-03-15",
+    "to": null,
+    "indexed": "2026-03-02",
+    "text": "Allow 4 business days for a refund to your card."
+  },
+  {
+    "id": "R09",
+    "line": "Summit",
+    "topic": "refund",
+    "from": "2025-01-01",
+    "to": null,
+    "indexed": "2026-03-07",
+    "text": "Allow 7 business days for a refund to your card."
+  },
+  {
+    "id": "L01",
+    "line": "Summit",
+    "topic": "bags",
+    "from": "2025-01-01",
+    "to": "2026-10-01",
+    "indexed": "2025-04-20",
+    "text": "Two bags are included per ticket."
+  },
+  {
+    "id": "L09",
+    "line": "Summit",
+    "topic": "bags",
+    "from": "2026-10-01",
+    "to": null,
+    "indexed": "2026-08-10",
+    "text": "One bag is included per ticket."
+  },
+  {
+    "id": "L11",
+    "line": "Coast",
+    "topic": "bags",
+    "from": "2025-01-01",
+    "to": null,
+    "indexed": "2025-04-04",
+    "text": "Three bags are included per ticket."
+  },
+  {
+    "id": "P02",
+    "line": "Coast",
+    "topic": "pet",
+    "from": "2025-01-01",
+    "to": "2026-05-01",
+    "indexed": "2025-02-12",
+    "text": "Small pets may travel in a carrier."
+  },
+  {
+    "id": "P04",
+    "line": "Coast",
+    "topic": "pet",
+    "from": "2026-06-01",
+    "to": null,
+    "indexed": "2026-05-12",
+    "text": "One pet is allowed in a closed carrier."
+  },
+  {
+    "id": "P14",
+    "line": "Summit",
+    "topic": "pet",
+    "from": "2025-01-01",
+    "to": null,
+    "indexed": "2026-04-27",
+    "text": "One pet per passenger is permitted."
+  },
+  {
+    "id": "P15",
+    "line": "Summit",
+    "topic": "pet",
+    "from": "2026-07-01",
+    "to": null,
+    "indexed": "2026-06-17",
+    "text": "Pets are not permitted on Summit trains."
+  },
+  {
+    "id": "C19",
+    "line": "Coast",
+    "topic": "change",
+    "from": "2025-01-01",
+    "to": null,
+    "indexed": "2025-03-08",
+    "text": "Bookings can be changed up to 30 minutes before departure."
+  },
+  {
+    "id": "C25",
+    "line": "Summit",
+    "topic": "change",
+    "from": "2025-01-01",
+    "to": null,
+    "indexed": "2025-01-12",
+    "text": "Bookings can be changed up to 2 hours before departure."
+  },
+  {
+    "id": "W11",
+    "line": "Coast",
+    "topic": "wifi",
+    "from": "2025-01-01",
+    "to": null,
+    "indexed": "2025-02-28",
+    "text": "Wi-Fi is included on Coast trains."
+  }
+]

@@ -1,0 +1,170 @@
+[
+  {
+    "id": "01",
+    "question": "How much to bring a bike?",
+    "line": "Coast",
+    "date": "2026-06-12",
+    "expected": "B21"
+  },
+  {
+    "id": "02",
+    "question": "Do you allow pet dogs?",
+    "line": "Summit",
+    "date": "2026-07-12",
+    "expected": "conflict"
+  },
+  {
+    "id": "03",
+    "question": "Can I take my cat aboard?",
+    "line": "Coast",
+    "date": "2026-05-20",
+    "expected": "gap"
+  },
+  {
+    "id": "04",
+    "question": "Can I charge my phone?",
+    "line": "Coast",
+    "date": "2026-09-09",
+    "expected": "unknown"
+  },
+  {
+    "id": "05",
+    "question": "When will I get the refund?",
+    "line": "Coast",
+    "date": "2026-03-15",
+    "expected": "R06"
+  },
+  {
+    "id": "06",
+    "question": "How many bags are included?",
+    "line": "Summit",
+    "date": "2026-09-30",
+    "expected": "L01"
+  },
+  {
+    "id": "07",
+    "question": "Can I connect to the wifi?",
+    "line": "Summit",
+    "date": "2026-08-07",
+    "expected": "gap"
+  },
+  {
+    "id": "08",
+    "question": "Do you serve breakfast?",
+    "line": "Summit",
+    "date": "2026-10-11",
+    "expected": "unknown"
+  },
+  {
+    "id": "09",
+    "question": "How late can I switch trains?",
+    "line": "Coast",
+    "date": "2026-10-01",
+    "expected": "C19"
+  },
+  {
+    "id": "10",
+    "question": "What does a bike space cost?",
+    "line": "Coast",
+    "date": "2026-05-31",
+    "expected": "B14"
+  },
+  {
+    "id": "11",
+    "question": "Bike reservation fee",
+    "line": "Coast",
+    "date": "2026-06-01",
+    "expected": "B21"
+  },
+  {
+    "id": "12",
+    "question": "How many suitcases per passenger?",
+    "line": "Summit",
+    "date": "2026-10-01",
+    "expected": "L09"
+  },
+  {
+    "id": "13",
+    "question": "Cost to bring a bicycle",
+    "line": "Summit",
+    "date": "2026-10-11",
+    "expected": "B08"
+  },
+  {
+    "id": "14",
+    "question": "How much time to get my money back?",
+    "line": "Summit",
+    "date": "2026-04-15",
+    "expected": "R09"
+  },
+  {
+    "id": "15",
+    "question": "Baggage allowance per passenger",
+    "line": "Coast",
+    "date": "2026-03-11",
+    "expected": "L11"
+  },
+  {
+    "id": "16",
+    "question": "Is internet service included?",
+    "line": "Coast",
+    "date": "2026-03-11",
+    "expected": "W11"
+  },
+  {
+    "id": "17",
+    "question": "Latest time to change a booking",
+    "line": "Summit",
+    "date": "2026-01-01",
+    "expected": "C25"
+  },
+  {
+    "id": "18",
+    "question": "Will my dog be allowed?",
+    "line": "Summit",
+    "date": "2026-06-30",
+    "expected": "P14"
+  },
+  {
+    "id": "19",
+    "question": "Travelling with pets in a carrier",
+    "line": "Coast",
+    "date": "2026-04-30",
+    "expected": "P02"
+  },
+  {
+    "id": "20",
+    "question": "Can I take a cat along?",
+    "line": "Coast",
+    "date": "2026-06-01",
+    "expected": "P04"
+  },
+  {
+    "id": "21",
+    "question": "Refund to my card",
+    "line": "Coast",
+    "date": "2026-03-14",
+    "expected": "R03"
+  },
+  {
+    "id": "22",
+    "question": "Can I bring my bike and my pet?",
+    "line": "Coast",
+    "date": "2026-05-01",
+    "expected": "ambiguous"
+  },
+  {
+    "id": "23",
+    "question": "Wheelchair assistance at the station",
+    "line": "Coast",
+    "date": "2026-05-11",
+    "expected": "unknown"
+  },
+  {
+    "id": "24",
+    "question": "Can I change tickets and get a refund?",
+    "line": "Coast",
+    "date": "2026-07-01",
+    "expected": "ambiguous"
+  }
+]
