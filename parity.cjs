@@ -22,5 +22,10 @@ for(const [question,expected] of probes) {
 for (const question of ["Is coffee free?", "Can I reserve a seat?", "bike, dog"]) {
   assert.equal(app.decide({...replay.cases[0],question}).quote,null);
 }
+for (const [question,expected] of [["The Wi-Fi login screen keeps looping.","unknown"],
+    ["A wheel snapped on my bike near platform four.","unknown"], ["Is there Wi-Fi on board?","W11"],
+    ["What is the cutoff for switching my reservation to a later departure?","C19"]]) {
+  assert.equal(app.decide({...replay.cases[0],question,date:"2026-06-12"}).decision,expected,question);
+}
 assert.throws(()=>require("./docs/engine.js")({...replay,cases:replay.cases.slice(1)}).compare("latest"));
 console.log(`Both browser candidates match all 24 Python traces. Passed ${probes.length} language probes and every missing-document check.`);

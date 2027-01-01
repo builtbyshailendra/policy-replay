@@ -33,6 +33,28 @@ REQUIRES = {
     for word in ("change", "changing", "switch", "amend", "move")
 }
 REQUIRES["money"] = ["back", "return", "returned"]
+# Closed-class words, not topic phrases. A sentence that opens with a subject, has no
+# question mark and asks for nothing reports something that happened. A rule can't
+# answer it, however well its words match.
+SUBJECTS = "a an the my our his her their this someone somebody i we it they".split()
+REQUESTS = "need want like know tell please looking wondering".split()
+
+
+def lexicon():
+    return sorted({w for words in ANCHORS.values() for w in words.split()} | set(REQUIRES))
+
+
+def inflect(word, known):
+    """Map an inflected form onto a known topic word: switching -> switch, moved -> move."""
+    if word in known:
+        return word
+    for suffix in ("ing", "ed"):
+        if word.endswith(suffix) and len(word) > len(suffix) + 2:
+            base = word[:-len(suffix)]
+            for candidate in (base, base + "e", base[:-1] if base[-1:] == base[-2:-1] else None):
+                if candidate in known:
+                    return candidate
+    return word
 
 
 def load(name):
@@ -45,7 +67,14 @@ def words_in(text):
 
 def tokens(text):
     words = words_in(text)
-    return sorted({ALIASES.get(w, w) for w in words if len(w) > 1 and w not in STOP})
+    known = set(lexicon())
+    return sorted({inflect(ALIASES.get(w, w), known) for w in words if len(w) > 1 and w not in STOP})
+
+
+def reports_an_event(question, model):
+    words = words_in(question)
+    return (len(words) >= 4 and not question.strip().endswith("?") and words[0] in model["subjects"]
+            and not set(words) & set(model["requests"]))
 
 
 def train(rows):
@@ -57,7 +86,7 @@ def train(rows):
     weights = {w: (1 + log((1 + len(examples)) / (1 + n))) ** 2 for w, n in sorted(counts.items())}
     return {"examples": examples, "weights": weights, "stop": sorted(STOP),
             "aliases": ALIASES, "anchors": {key: val.split() for key, val in ANCHORS.items()},
-            "requires": REQUIRES,
+            "requires": REQUIRES, "lexicon": lexicon(), "subjects": SUBJECTS, "requests": REQUESTS,
             "threshold": MIN_SIMILARITY, "margin": MIN_GAP}
 
 
@@ -72,6 +101,8 @@ def classify(question, model):
         scores[label] = max(scores.get(label, 0), similarity)
     ranks = sorted(scores.items(), key=lambda pair: (-pair[1], pair[0]))
     topic, best = ranks[0]
+    if reports_an_event(question, model):
+        return "unknown", ranks
     # Shared words such as "free" and "reserve" alone are not evidence of a topic.
     context = set(words_in(question))
     evidence = {term for term in terms if term not in model["requires"]
