@@ -44,3 +44,19 @@ These numbers are not an estimate of real support accuracy. The cases are few, w
 ## Next
 
 A change needs a failing case, the smallest fix and a replay against the same inputs. The cheapest candidate is the three wrong quotes, where a keyword pulls in a rule for a different question. That would need held-back cases written before the fix to say anything about generalisation.
+
+# What support could have known on the day
+
+Written 1 Jan 2027. The archive records when a rule was **indexed**, not when customers could first read it. So `published.json` adds **invented** publication dates for the 16 fictional records. A record's end date counts only once its replacement was published. `knowable.json` holds 12 dated questions, each with the day it was asked, the travel date and two expected answers: what the archive says today, and what was knowable on the day. The wording reuses phrasings the classifier already handles, so only dates are tested. `knowable.py` leaves `policy.py` unchanged.
+
+| View | Matches the hand-written answer |
+|---|---:|
+| Archive today (released date-aware) | 12 of 12 |
+| Knowable on the day | 12 of 12 |
+| Indexed date used as if it were publication | agrees with knowable in 7 of 12 |
+
+The archive today gives a different answer from what was knowable in 6 of 12 cases. A review that used today's archive would mark four correct answers as wrong. On 1 May, for example, £5 was the only published fare (K01, K05, K07, K09). It would also blame support for a conflict nobody could see yet (K03), and expect an answer before anything was published (K12).
+
+The indexed date is a poor stand-in. Its view keeps today's end dates, and it misses rules that were published long before the index picked them up again. B14 was public from December 2024 but indexed again only on 10 June 2026.
+
+Limits: the publication dates are made up, the 12 cases reuse known wording, and one person wrote both the rules and the answers.

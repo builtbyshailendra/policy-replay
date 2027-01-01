@@ -1,0 +1,19 @@
+{
+  "written": "2027-01-01, before running anything on them",
+  "label": "new synthetic challenges: what support could have known on the day",
+  "note": "Wording reuses phrasings the classifier already handles, so these test dates only. Expected answers were derived by hand from published.json and policies.json. 'today' is the answer from the archive as it stands now (the released date-aware strategy).",
+  "cases": [
+    {"id": "K01", "asked": "2026-05-01", "date": "2026-06-12", "line": "Coast", "question": "How much is the bike fee?", "knowable": "B14", "today": "B21", "why": "On 1 May only the £5 rule was public, with no end date yet. Quoting £5 was the right answer then."},
+    {"id": "K02", "asked": "2026-05-20", "date": "2026-06-12", "line": "Coast", "question": "How much is the bike fee?", "knowable": "B21", "today": "B21", "why": "The £9 rule was published on 10 May."},
+    {"id": "K03", "asked": "2026-06-10", "date": "2026-07-05", "line": "Summit", "question": "Do you allow pets?", "knowable": "P14", "today": "conflict", "why": "The no-pets rule was published on 15 June, so on 10 June only P14 was known."},
+    {"id": "K04", "asked": "2026-06-20", "date": "2026-07-05", "line": "Summit", "question": "Do you allow pets?", "knowable": "conflict", "today": "conflict", "why": "Both P14 and P15 were public and both apply."},
+    {"id": "K05", "asked": "2026-07-15", "date": "2026-10-05", "line": "Summit", "question": "How many suitcases are allowed?", "knowable": "L01", "today": "L09", "why": "The one-bag rule was published on 1 August."},
+    {"id": "K06", "asked": "2026-08-05", "date": "2026-10-05", "line": "Summit", "question": "How many suitcases are allowed?", "knowable": "L09", "today": "L09", "why": "After 1 August the end of L01 and the start of L09 were both public."},
+    {"id": "K07", "asked": "2026-04-10", "date": "2026-05-20", "line": "Coast", "question": "Are cats permitted?", "knowable": "P02", "today": "gap", "why": "The end of P02 became public on 20 April."},
+    {"id": "K08", "asked": "2026-04-25", "date": "2026-05-20", "line": "Coast", "question": "Are cats permitted?", "knowable": "gap", "today": "gap", "why": "P02 was known to end on 1 May and P04 was not yet published."},
+    {"id": "K09", "asked": "2026-02-20", "date": "2026-03-20", "line": "Coast", "question": "How many days for a refund?", "knowable": "R03", "today": "R06", "why": "The 4-day rule was published on 1 March."},
+    {"id": "K10", "asked": "2026-03-05", "date": "2026-03-20", "line": "Coast", "question": "How many days for a refund?", "knowable": "R06", "today": "R06", "why": "After 1 March."},
+    {"id": "K11", "asked": "2026-05-01", "date": "2026-05-01", "line": "Coast", "question": "Is there Wi-Fi on board?", "knowable": "W11", "today": "W11", "why": "Control: one rule, public the whole time."},
+    {"id": "K12", "asked": "2024-11-20", "date": "2025-01-10", "line": "Summit", "question": "How many days for a refund?", "knowable": "gap", "today": "R09", "why": "Nothing was published before 1 December 2024."}
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "total": 12,
+  "today": 12,
+  "knowable": 12,
+  "indexed_vs_knowable": 7,
+  "today_differs_from_knowable": [
+    "K01",
+    "K03",
+    "K05",
+    "K07",
+    "K09",
+    "K12"
+  ],
+  "rows": [
+    {
+      "id": "K01",
+      "asked": "2026-05-01",
+      "date": "2026-06-12",
+      "today": "B21",
+      "knowable": "B14",
+      "indexed": "gap",
+      "today_ok": true,
+      "knowable_ok": true,
+      "indexed_agrees_with_knowable": false
+    },
+    {
+      "id": "K02",
+      "asked": "2026-05-20",
+      "date": "2026-06-12",
+      "today": "B21",
+      "knowable": "B21",
+      "indexed": "B21",
+      "today_ok": true,
+      "knowable_ok": true,
+      "indexed_agrees_with_knowable": true
+    },
+    {
+      "id": "K03",
+      "asked": "2026-06-10",
+      "date": "2026-07-05",
+      "today": "conflict",
+      "knowable": "P14",
+      "indexed": "P14",
+      "today_ok": true,
+      "knowable_ok": true,
+      "indexed_agrees_with_knowable": true
+    },
+    {
+      "id": "K04",
+      "asked": "2026-06-20",
+      "date": "2026-07-05",
+      "today": "conflict",
+      "knowable": "conflict",
+      "indexed": "conflict",
+      "today_ok": true,
+      "knowable_ok": true,
+      "indexed_agrees_with_knowable": true
+    },
+    {
+      "id": "K05",
+      "asked": "2026-07-15",
+      "date": "2026-10-05",
+      "today": "L09",
+      "knowable": "L01",
+      "indexed": "gap",
+      "today_ok": true,
+      "knowable_ok": true,
+      "indexed_agrees_with_knowable": false
+    },
+    {
+      "id": "K06",
+      "asked": "2026-08-05",
+      "date": "2026-10-05",
+      "today": "L09",
+      "knowable": "L09",
+      "indexed": "gap",
+      "today_ok": true,
+      "knowable_ok": true,
+      "indexed_agrees_with_knowable": false
+    },
+    {
+      "id": "K07",
+      "asked": "2026-04-10",
+      "date": "2026-05-20",
+      "today": "gap",
+      "knowable": "P02",
+      "indexed": "gap",
+      "today_ok": true,
+      "knowable_ok": true,
+      "indexed_agrees_with_knowable": false
+    },
+    {
+      "id": "K08",
+      "asked": "2026-04-25",
+      "date": "2026-05-20",
+      "today": "gap",
+      "knowable": "gap",
+      "indexed": "gap",
+      "today_ok": true,
+      "knowable_ok": true,
+      "indexed_agrees_with_knowable": true
+    },
+    {
+      "id": "K09",
+      "asked": "2026-02-20",
+      "date": "2026-03-20",
+      "today": "R06",
+      "knowable": "R03",
+      "indexed": "gap",
+      "today_ok": true,
+      "knowable_ok": true,
+      "indexed_agrees_with_knowable": false
+    },
+    {
+      "id": "K10",
+      "asked": "2026-03-05",
+      "date": "2026-03-20",
+      "today": "R06",
+      "knowable": "R06",
+      "indexed": "R06",
+      "today_ok": true,
+      "knowable_ok": true,
+      "indexed_agrees_with_knowable": true
+    },
+    {
+      "id": "K11",
+      "asked": "2026-05-01",
+      "date": "2026-05-01",
+      "today": "W11",
+      "knowable": "W11",
+      "indexed": "W11",
+      "today_ok": true,
+      "knowable_ok": true,
+      "indexed_agrees_with_knowable": true
+    },
+    {
+      "id": "K12",
+      "asked": "2024-11-20",
+      "date": "2025-01-10",
+      "today": "R09",
+      "knowable": "gap",
+      "indexed": "gap",
+      "today_ok": true,
+      "knowable_ok": true,
+      "indexed_agrees_with_knowable": true
+    }
+  ]
+}
