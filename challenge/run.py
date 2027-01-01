@@ -1,7 +1,7 @@
 """Score the new synthetic challenge set against policy.py without changing it.
 
 Run from the repository root: python challenge/run.py
-Writes challenge/baseline.json. Nothing here feeds back into training.
+Writes challenge/baseline.json, or the file named as the first argument. Nothing here feeds back into training.
 """
 from __future__ import annotations
 import hashlib, json, subprocess, sys
@@ -85,7 +85,7 @@ def main():
         passed = sum(r["outcome"] == "pass" for r in rows)
         report["strategies"][strategy] = {"total": len(rows), "passed": passed, "rows": rows}
     report["near_duplicates"] = near_duplicates(cases, policy.load("training"), data["cases"], policy.load("probes"))
-    (ROOT / "challenge" / "baseline.json").write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf8")
+    (ROOT / "challenge" / (sys.argv[1] if len(sys.argv) > 1 else "baseline.json")).write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf8")
     for s, r in report["strategies"].items():
         print(s, r["passed"], "/", r["total"])
         for row in r["rows"]:

@@ -68,5 +68,13 @@
     "Will there be wifi?",
     "Wireless network available?",
     "Is wi-fi free?"
+  ],
+  "other": [
+    "My bike was damaged, who do I contact?",
+    "Who handles damage to luggage?",
+    "Where is left luggage at the station?",
+    "Where can I leave my bags at the station?",
+    "Can I claim compensation when the Wi-Fi is down?",
+    "Compensation for a delay"
   ]
 }
