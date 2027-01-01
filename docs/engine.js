@@ -3,10 +3,22 @@ function makeEngine({model, policies, cases}) {
   const stop = new Set(model.stop);
   const weights = model.weights;
   const types = new Map(policies.map(r => [r.id, r]));
+  const known = new Set(model.lexicon);
+  function inflect(word) {
+    if (known.has(word)) return word;
+    for (const suffix of ["ing", "ed"]) {
+      if (word.endsWith(suffix) && word.length > suffix.length + 2) {
+        const base = word.slice(0, -suffix.length);
+        for (const c of [base, base + "e", base.at(-1) === base.at(-2) ? base.slice(0, -1) : null])
+          if (c !== null && known.has(c)) return c;
+      }
+    }
+    return word;
+  }
   function classify(question) {
     const words = question.toLowerCase().replace(/wi[- ‐‑]fi/g, "wifi").match(/[a-z]+/g) || [];
     const terms = new Set(words.filter(w => w.length > 1 && !stop.has(w))
-      .map(w=>Object.hasOwn(model.aliases,w) ? model.aliases[w] : w));
+      .map(w=>inflect(Object.hasOwn(model.aliases,w) ? model.aliases[w] : w)));
     const norm = [...terms].sort().reduce((s, w) => s + (Object.hasOwn(weights, w) ? weights[w] : 0), 0);
     const scores = new Map();
     for (const [label, doc] of model.examples) {
@@ -17,6 +29,8 @@ function makeEngine({model, policies, cases}) {
     }
     const ranked = [...scores.entries()].sort((a,b) => b[1] - a[1] || a[0].localeCompare(b[0]));
     const [[top, similarity], [, runner]] = ranked;
+    if (words.length >= 4 && !question.trim().endsWith("?") && model.subjects.includes(words[0]) &&
+        !words.some(w => model.requests.includes(w))) return {topic:"unknown", similarity};
     const evidence=new Set([...terms].filter(w=>!Object.hasOwn(model.requires,w) ||
       model.requires[w].some(context=>words.includes(context))));
     const topics=Object.keys(model.anchors).filter(k=>model.anchors[k].some(w=>evidence.has(w)));

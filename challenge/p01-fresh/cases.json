@@ -1,0 +1,26 @@
+{
+  "written": "2027-01-01, frozen before any P01 candidate was written or tuned",
+  "purpose": "Fresh cases for the P01 answerability fix: problem reports that share topic words with a covered rule, paired with genuine entitlement questions using the same words, plus two inflected verbs. Written by an assistant with knowledge of the six topics; not independent validation.",
+  "cases": [
+    {"id": "F01", "class": "report", "line": "Coast", "date": "2026-08-03", "question": "The Wi-Fi keeps dropping every few minutes.", "expected": "unknown"},
+    {"id": "F02", "class": "report", "line": "Coast", "date": "2026-08-03", "question": "I can't connect to the Wi-Fi in carriage C.", "expected": "unknown"},
+    {"id": "F03", "class": "report", "line": "Coast", "date": "2026-08-03", "question": "The bike rack on the train was broken.", "expected": "unknown"},
+    {"id": "F04", "class": "report", "line": "Summit", "date": "2026-08-03", "question": "My bicycle got scratched during the journey.", "expected": "unknown"},
+    {"id": "F05", "class": "report", "line": "Coast", "date": "2026-08-03", "question": "Someone took my suitcase by mistake.", "expected": "unknown"},
+    {"id": "F06", "class": "report", "line": "Summit", "date": "2026-08-03", "question": "My bag was left behind on the platform.", "expected": "unknown"},
+    {"id": "F07", "class": "report", "line": "Coast", "date": "2026-08-03", "question": "The refund went to my old card.", "expected": "unknown"},
+    {"id": "F08", "class": "report", "line": "Summit", "date": "2026-08-03", "question": "I was charged twice for one ticket.", "expected": "unknown"},
+    {"id": "F09", "class": "report", "line": "Coast", "date": "2026-08-03", "question": "My dog got sick during the trip.", "expected": "unknown"},
+    {"id": "F10", "class": "report", "line": "Summit", "date": "2026-08-03", "question": "I changed my booking but the app still shows the old train.", "expected": "unknown"},
+    {"id": "F11", "class": "entitlement", "line": "Coast", "date": "2026-08-03", "question": "Is the Wi-Fi free on Coast trains?", "expected": "W11"},
+    {"id": "F12", "class": "entitlement", "line": "Coast", "date": "2026-08-03", "question": "Can I connect to Wi-Fi on board?", "expected": "W11"},
+    {"id": "F13", "class": "entitlement", "line": "Coast", "date": "2026-08-03", "question": "What does it cost to put my bike on the train?", "expected": "B21"},
+    {"id": "F14", "class": "entitlement", "line": "Summit", "date": "2026-08-03", "question": "How much for my bicycle?", "expected": "B08"},
+    {"id": "F15", "class": "entitlement", "line": "Coast", "date": "2026-08-03", "question": "How many suitcases can I take?", "expected": "L11"},
+    {"id": "F16", "class": "entitlement", "line": "Summit", "date": "2026-08-03", "question": "How many bags come with a ticket?", "expected": "L01"},
+    {"id": "F17", "class": "entitlement", "line": "Coast", "date": "2026-08-03", "question": "How long does a refund to my card take?", "expected": "R06"},
+    {"id": "F18", "class": "entitlement", "line": "Coast", "date": "2026-08-03", "question": "Can my dog travel with me?", "expected": "P04"},
+    {"id": "F19", "class": "inflection", "line": "Coast", "date": "2026-08-03", "question": "Rebooking my ticket, what's the latest I can do it?", "expected": "C19"},
+    {"id": "F20", "class": "inflection", "line": "Summit", "date": "2026-08-03", "question": "What's the deadline for amending bookings?", "expected": "C25"}
+  ]
+}

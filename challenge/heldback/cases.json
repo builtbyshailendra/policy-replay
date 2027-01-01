@@ -1,0 +1,17 @@
+{
+  "written": "2027-01-01, before any fix was designed, and committed before the classifier was changed",
+  "purpose": "Held back to test whether a fix for the three wrong quotes (X23, X27, X28) generalises. Out-of-scope cases use different words from X23, X27 and X28; controls are in-scope questions that contain words a fix might wrongly block.",
+  "cases": [
+    {"id": "H01", "group": "out_of_scope", "line": "Coast", "date": "2026-08-03", "question": "Someone stole my bike from the rack, what now?", "expected": "unknown", "why": "Theft, not the fare."},
+    {"id": "H02", "group": "out_of_scope", "line": "Summit", "date": "2026-11-02", "question": "My suitcase went missing on the train, who can help?", "expected": "unknown", "why": "Lost property, not the allowance."},
+    {"id": "H03", "group": "out_of_scope", "line": "Coast", "date": "2026-08-03", "question": "I want to complain about how slow the Wi-Fi was", "expected": "unknown", "why": "A complaint, not whether Wi-Fi is included."},
+    {"id": "H04", "group": "out_of_scope", "line": "Summit", "date": "2026-11-02", "question": "Is there a lost property office for bags?", "expected": "unknown", "why": "Lost property, not the allowance."},
+    {"id": "H05", "group": "out_of_scope", "line": "Coast", "date": "2026-08-03", "question": "My dog was injured on the train, what should I do?", "expected": "unknown", "why": "An injury, not the pet rule."},
+    {"id": "H06", "group": "out_of_scope", "line": "Coast", "date": "2026-08-03", "question": "Where can I park my bike at the station?", "expected": "unknown", "why": "Station parking, not the onboard fare."},
+    {"id": "H07", "group": "control", "line": "Coast", "date": "2026-08-03", "question": "How much is a bike space if I board at the station?", "expected": "B21", "why": "Still the bike fare, though it says station."},
+    {"id": "H08", "group": "control", "line": "Summit", "date": "2026-11-02", "question": "My trip was cancelled, when does the refund arrive?", "expected": "R09", "why": "Still a refund timing question."},
+    {"id": "H09", "group": "control", "line": "Coast", "date": "2026-08-03", "question": "Bike fee for a journey from the main station", "expected": "B21", "why": "Still the bike fare."},
+    {"id": "H10", "group": "control", "line": "Coast", "date": "2026-12-01", "question": "Lost my refund email, how long does a refund take?", "expected": "R06", "why": "Still refund timing, though it says lost."},
+    {"id": "H11", "group": "control", "line": "Summit", "date": "2026-11-02", "question": "How many bags are included per ticket?", "expected": "L09", "why": "Plain allowance question, to catch a fix that blocks bags."}
+  ]
+}

@@ -1,0 +1,82 @@
+{
+ "run": "once, after the fix was frozen on development cases",
+ "results": [
+  {
+   "id": "H01",
+   "group": "out_of_scope",
+   "expected": "unknown",
+   "decision": "B21",
+   "outcome": "fail"
+  },
+  {
+   "id": "H02",
+   "group": "out_of_scope",
+   "expected": "unknown",
+   "decision": "L09",
+   "outcome": "fail"
+  },
+  {
+   "id": "H03",
+   "group": "out_of_scope",
+   "expected": "unknown",
+   "decision": "W11",
+   "outcome": "fail"
+  },
+  {
+   "id": "H04",
+   "group": "out_of_scope",
+   "expected": "unknown",
+   "decision": "L09",
+   "outcome": "fail"
+  },
+  {
+   "id": "H05",
+   "group": "out_of_scope",
+   "expected": "unknown",
+   "decision": "ambiguous",
+   "outcome": "fail"
+  },
+  {
+   "id": "H06",
+   "group": "out_of_scope",
+   "expected": "unknown",
+   "decision": "unknown",
+   "outcome": "pass"
+  },
+  {
+   "id": "H07",
+   "group": "control",
+   "expected": "B21",
+   "decision": "unknown",
+   "outcome": "fail"
+  },
+  {
+   "id": "H08",
+   "group": "control",
+   "expected": "R09",
+   "decision": "R09",
+   "outcome": "pass"
+  },
+  {
+   "id": "H09",
+   "group": "control",
+   "expected": "B21",
+   "decision": "B21",
+   "outcome": "pass"
+  },
+  {
+   "id": "H10",
+   "group": "control",
+   "expected": "R06",
+   "decision": "R06",
+   "outcome": "pass"
+  },
+  {
+   "id": "H11",
+   "group": "control",
+   "expected": "L09",
+   "decision": "L09",
+   "outcome": "pass"
+  }
+ ]
+}
