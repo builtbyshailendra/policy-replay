@@ -1,0 +1,18 @@
+{
+  "written": "2027-01-01, before any reader for it existed",
+  "label": "new synthetic events for one ticket: a publication, a correction, a reindex and a late retroactive correction",
+  "note": "Invented, like every record here. 'recorded' is the day the change became readable by customers and support. 'from' and 'to' are the travel dates a version covers. A reindex changes when the search index picked records up and nothing else.",
+  "events": [
+    {"recorded": "2026-08-20", "kind": "publish", "id": "B30", "line": "Coast", "topic": "bike", "from": "2026-09-01", "to": null,
+     "text": "From 1 September a bicycle space costs £12. Reserve before boarding."},
+    {"recorded": "2026-08-20", "kind": "end", "id": "B21", "to": "2026-09-01"},
+    {"recorded": "2026-09-05", "kind": "correct", "id": "B30", "from": "2026-09-01", "to": null,
+     "text": "From 1 September a bicycle space costs £10. Reserve before boarding.",
+     "reason": "The £12 notice was a typing error."},
+    {"recorded": "2026-09-12", "kind": "reindex", "ids": "all"},
+    {"recorded": "2026-10-01", "kind": "correct", "id": "B30", "from": "2026-08-15", "to": null,
+     "text": "From 15 August a bicycle space costs £8. Passengers who paid more will be refunded.",
+     "reason": "The fare was cut retroactively.", "note": "Control: a later correction whose effective date is in the past."},
+    {"recorded": "2026-10-01", "kind": "end", "id": "B21", "to": "2026-08-15"}
+  ]
+}

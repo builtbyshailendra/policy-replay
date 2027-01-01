@@ -1,0 +1,30 @@
+{
+  "written": "2027-01-01, before any reader for it existed",
+  "ticket": {"id": "T1", "line": "Coast", "date": "2026-09-14", "question": "How much is the bike fee?"},
+  "answer_times": [
+    {"asked": "2026-08-10", "expected": "B21 v1", "why": "B30 was not published until 20 August. On 10 August the £9 rule had no end date."},
+    {"asked": "2026-08-25", "expected": "B30 v1", "why": "B30 was published on 20 August at £12, and the end of B21 was public the same day."},
+    {"asked": "2026-09-10", "expected": "B30 v2", "why": "The £10 correction was public from 5 September."}
+  ],
+  "after_control": {"asked": "2026-10-05", "expected": "B30 v3",
+    "why": "The retroactive £8 correction was public from 1 October. It must not change any of the three earlier answers."},
+  "agent_answers": [
+    {"id": "A1", "asked": "2026-08-10", "quoted": "B21 v1", "contemporaneous": "right"},
+    {"id": "A2", "asked": "2026-08-25", "quoted": "B30 v1", "contemporaneous": "right"},
+    {"id": "A3", "asked": "2026-09-10", "quoted": "B30 v2", "contemporaneous": "right"},
+    {"id": "A4", "asked": "2026-09-11", "quoted": "B30 v1", "contemporaneous": "wrong",
+     "why": "The correction to £10 had been public for six days."}
+  ],
+  "expected_audit": {
+    "contemporaneous": {"right": 3, "wrong": 1},
+    "retrospective_on_2026-10-05": {"right": 0, "wrong": 4,
+      "note": "Judged against the archive as it stands on 5 October, every answer looks wrong, including the three that were right on the day."}
+  },
+  "rules": [
+    "The same ticket has a different correct answer at each of the three answer times.",
+    "Reindexing alone changes no historical answer.",
+    "Inserting the 1 October correction changes none of the three earlier answers.",
+    "A reader that filters only by travel date gives B30 v3 at all three times and fails.",
+    "Every earlier version stays readable, with the day it was recorded."
+  ]
+}

@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Policy Replay: which answer could support have known?</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.dates{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:22px 0 8px}
+.dates .box{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:16px 18px}
+.dates input[type=range]{height:auto;padding:0;border:0;background:transparent;accent-color:var(--night);margin:12px 0 4px}
+.dates output{font:600 20px/1.2 Sans,Arial,sans-serif;display:block;margin-top:4px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:14px}
+.events{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.events li{background:var(--paper);border:1px solid var(--line);border-left:6px solid var(--tone,#adbdb4);border-radius:8px;padding:10px 14px;font-size:15px}
+.events li.seen{--tone:var(--green)}.events li.later{--tone:var(--rust);background:#fff6f1}.events li.future{opacity:.55}
+.events b{font-weight:700}
+table{border-collapse:collapse;width:100%;margin-top:14px;background:var(--paper);font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+th{font:600 13px/1.4 Mono,monospace;text-transform:uppercase;letter-spacing:.03em;color:var(--muted)}
+.right{color:var(--green);font-weight:700}.wrong{color:var(--rust);font-weight:700}
+.limits{font-size:15px;color:var(--muted);margin:26px 0 40px;max-width:760px}
+@media (max-width:720px){.dates,.cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar"><a class="brand" href="index.html">Policy Replay</a><nav><a href="index.html">Release check</a></nav></div></header>
+<main class="wrap">
+<section>
+<p class="label">Synthetic history · one ticket</p>
+<h2>Which answer could support have known?</h2>
+<p class="sub" id="ticket"></p>
+<p class="sub">A rule was published, corrected, reindexed and then corrected again with an effective date in the past. Move the two dates to see what was correct when support answered, and what a review would expect if it used a later archive.</p>
+
+<div class="dates">
+  <div class="box">
+    <label for="asked">Support answered on</label>
+    <input type="range" id="asked" min="0" step="1">
+    <output id="askedOut" for="asked"></output>
+    <div class="presets" id="askedPresets"></div>
+  </div>
+  <div class="box">
+    <label for="review">The review reads the archive as of</label>
+    <input type="range" id="review" min="0" step="1">
+    <output id="reviewOut" for="review"></output>
+    <div class="presets" id="reviewPresets"></div>
+  </div>
+</div>
+
+<p id="why" aria-live="polite"></p>
+
+<div class="cards">
+  <article class="ticket good" id="onDay"><div class="body"><p class="status"><span>Correct when support answered</span><span class="tag" id="onDayTag"></span></p><p class="quote" id="onDayQuote"></p><p class="sub" id="onDaySub"></p></div></article>
+  <article class="ticket" id="retro"><div class="body"><p class="status"><span>What the review would expect</span><span class="tag" id="retroTag"></span></p><p class="quote" id="retroQuote"></p><p class="sub" id="retroSub"></p></div></article>
+</div>
+</section>
+
+<section>
+<h3>Every change to the bike fee, in the order it became readable</h3>
+<p class="sub">Green was readable when support answered. Red was recorded later, so only the review could see it. Faded is after the review date too.</p>
+<ol class="events" id="events"></ol>
+</section>
+
+<section>
+<h3>Four recorded answers to this ticket</h3>
+<table><caption class="sub" style="text-align:left;padding:6px 0">Each answer judged on the day it was given, and again with the review's archive.</caption>
+<thead><tr><th scope="col">Answer</th><th scope="col">Given on</th><th scope="col">Quoted</th><th scope="col">On the day</th><th scope="col">By the review's archive</th></tr></thead>
+<tbody id="audit"></tbody></table>
+<p class="limits">Limits: every rule, date and answer here is invented for this test. One person wrote the history and the expected answers, before the reader existed. The page shows precomputed answers from <code>challenge/history/history.py</code>, which runs the same retrieval as the release check.</p>
+</section>
+</main>
+<script src="history-data.js"></script>
+<script>
+(function () {
+  var H = window.HISTORY, days = H.days, byDay = {};
+  days.forEach(function (d, i) { byDay[d.day] = i; });
+  var MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  function fmt(iso) { var p = iso.split("-"); return Number(p[2]) + " " + MONTHS[Number(p[1]) - 1] + " " + p[0]; }
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function between(a, b) { return Math.round((Date.parse(b) - Date.parse(a)) / 86400000); }
+  function describe(d) {
+    if (!d.quote) return d.answer === "gap" ? "No rule covered this travel date." : "Two rules applied at once.";
+    return d.quote;
+  }
+  var AGENTS = H.agents;
+
+  var asked = $("asked"), review = $("review");
+  asked.max = review.max = String(days.length - 1);
+  asked.value = String(byDay["2026-08-25"]); review.value = String(byDay["2026-10-05"]);
+  $("ticket").textContent = "Coast line · travelling " + fmt(H.ticket.date) + " · “" + H.ticket.question + "”";
+
+  function presets(box, input, list) {
+    list.forEach(function (p) {
+      var b = el("button", null, p[0]); b.type = "button";
+      if (p[1]) {
+        b.addEventListener("click", function () { input.value = String(byDay[p[1]]); render(); });
+        b.dataset.day = p[1];
+      }
+      $(box).append(b);
+    });
+  }
+  presets("askedPresets", asked, [["10 Aug", "2026-08-10"], ["25 Aug", "2026-08-25"], ["10 Sep", "2026-09-10"]]);
+  presets("reviewPresets", review, [["Same day", null], ["5 Oct", "2026-10-05"], ["31 Oct", "2026-10-31"]]);
+  $("reviewPresets").children[0].addEventListener("click", function () { review.value = asked.value; render(); });
+
+  function render() {
+    var a = days[Number(asked.value)], r = days[Number(review.value)];
+    $("askedOut").textContent = fmt(a.day); $("reviewOut").textContent = fmt(r.day);
+    asked.setAttribute("aria-valuetext", fmt(a.day)); review.setAttribute("aria-valuetext", fmt(r.day));
+    [["askedPresets", a.day], ["reviewPresets", r.day]].forEach(function (x) {
+      Array.prototype.forEach.call($(x[0]).children, function (b) {
+        b.setAttribute("aria-pressed", String(b.dataset.day === x[1] || (!b.dataset.day && a.day === r.day && x[0] === "reviewPresets")));
+      });
+    });
+    $("onDayTag").textContent = a.answer; $("onDayQuote").textContent = describe(a);
+    $("onDaySub").textContent = a.recorded ? "This version was recorded on " + fmt(a.recorded) + "." : "";
+    $("retroTag").textContent = r.answer; $("retroQuote").textContent = describe(r);
+    var same = a.answer === r.answer;
+    $("retro").className = "ticket " + (same ? "good" : "bad");
+    var why;
+    if (r.day < a.day) {
+      why = "The review reads an archive older than the answer. It would miss what support could already see.";
+      $("retroSub").textContent = "Recorded " + (r.recorded ? fmt(r.recorded) : "never") + ".";
+    } else if (a.day === r.day) {
+      why = "The review uses the archive of the day support answered, so it judges the answer as it stood.";
+      $("retroSub").textContent = "";
+    } else if (same) {
+      why = "They agree: nothing that changes this answer was recorded between " + fmt(a.day) + " and " + fmt(r.day) + ".";
+      $("retroSub").textContent = "";
+    } else {
+      why = "A review with this archive would mark a correct answer wrong. " + r.answer + " was recorded on " + fmt(r.recorded) +
+        ", " + between(a.day, r.recorded) + " days after support answered.";
+      $("retroSub").textContent = "Support could not have read this version on " + fmt(a.day) + ".";
+    }
+    $("why").textContent = why;
+
+    var list = $("events"); list.replaceChildren();
+    H.events.forEach(function (e) {
+      var cls = e.recorded <= a.day ? "seen" : (e.recorded <= r.day ? "later" : "future");
+      var li = el("li", cls), head = el("b", null, fmt(e.recorded) + " · ");
+      var what;
+      if (e.kind === "publish") what = e.id + " published, for travel from " + fmt(e.from) + ": " + e.text;
+      else if (e.kind === "correct") what = e.id + " corrected, now for travel from " + fmt(e.from) + ": " + e.text + (e.reason ? " (" + e.reason + ")" : "");
+      else if (e.kind === "end") what = e.id + " given a last travel date of " + fmt(e.to);
+      else what = "Every record reindexed. Nothing anyone could read changed.";
+      li.append(head, el("span", null, what));
+      list.append(li);
+    });
+
+    var tb = $("audit"); tb.replaceChildren();
+    AGENTS.forEach(function (g) {
+      var onDay = days[byDay[g.asked]].answer, tr = el("tr");
+      var ok1 = g.quoted === onDay, ok2 = g.quoted === r.answer;
+      [g.id, fmt(g.asked), g.quoted].forEach(function (t) { tr.append(el("td", null, t)); });
+      tr.append(el("td", ok1 ? "right" : "wrong", ok1 ? "Right" : "Wrong: " + onDay + " was current"));
+      tr.append(el("td", ok2 ? "right" : "wrong", ok2 ? "Right" : "Wrong: expects " + r.answer));
+      tb.append(tr);
+    });
+  }
+  asked.addEventListener("input", render); review.addEventListener("input", render);
+  render();
+})();
+</script>
+</body>
+</html>

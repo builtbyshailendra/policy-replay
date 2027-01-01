@@ -94,3 +94,7 @@ What it still gets wrong:
 - **A report phrased as a question is still quoted.** "My bicycle was damaged in the rack, who do I contact?" gets the £9 fare, and so do the held-back theft and lost-property questions. The rule only looks at the form of the sentence.
 - **The fresh reports share the form the rule looks for.** They were written before the code, but by someone who knew the failure, so 10 of 10 is an upper bound.
 - **A noun phrase that opens with "the" or "my" and has four words or more**, such as "My bike fee on Coast", would be handed off. None of the 98 earlier entries looks like that, but real users might type it.
+
+# Corrections, reindexing and two audit scores
+
+`knowable.py` above knows when a record first appeared, not that its text changed. `history/` replaces the two date files with one event log (publish, correct, end, reindex), each event carrying the day it became readable, and adds one ticket with a publication, a correction, a reindex and a late retroactive correction. The ticket and its expected answers were committed before the reader. Results are in the main [README](../README.md#which-answer-could-support-have-known) and `history/results.json`.
