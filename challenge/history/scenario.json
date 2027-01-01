@@ -12,7 +12,7 @@
     {"recorded": "2026-09-12", "kind": "reindex", "ids": "all"},
     {"recorded": "2026-10-01", "kind": "correct", "id": "B30", "from": "2026-08-15", "to": null,
      "text": "From 15 August a bicycle space costs £8. Passengers who paid more will be refunded.",
-     "reason": "Control: a later correction whose effective date is in the past."},
+     "reason": "The fare was cut retroactively.", "note": "Control: a later correction whose effective date is in the past."},
     {"recorded": "2026-10-01", "kind": "end", "id": "B21", "to": "2026-08-15"}
   ]
 }

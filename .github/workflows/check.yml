@@ -16,6 +16,11 @@ jobs:
       - run: python -m unittest -v
       - run: python policy.py check
       - run: node parity.cjs
+      - name: Versioned history answers what support could have known
+        run: |
+          python -B -m unittest discover -s challenge/history -v
+          python -B -m unittest discover -s challenge -p 'test_knowable.py' -v
+          python -B challenge/history/history.py --check
       - run: python policy.py eval > report.json
       - name: A missing record must block release and a timeout must invalidate the run
         run: |

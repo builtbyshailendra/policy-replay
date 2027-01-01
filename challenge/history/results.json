@@ -1,0 +1,287 @@
+{
+  "ticket": {
+    "id": "T1",
+    "line": "Coast",
+    "date": "2026-09-14",
+    "question": "How much is the bike fee?"
+  },
+  "today": "2027-01-01",
+  "rows": [
+    {
+      "asked": "2026-08-10",
+      "expected": "B21 v1",
+      "history": {
+        "answer": "B21 v1",
+        "quote": "A bicycle space costs £9. Reserve before boarding.",
+        "recorded": "2026-05-10",
+        "right": true,
+        "leak": false
+      },
+      "travel_date_only": {
+        "answer": "B30 v3",
+        "quote": "From 15 August a bicycle space costs £8. Passengers who paid more will be refunded.",
+        "recorded": "2026-10-01",
+        "right": false,
+        "leak": true
+      },
+      "first_publication": {
+        "answer": "B21 v1",
+        "quote": "A bicycle space costs £9. Reserve before boarding.",
+        "recorded": "2026-05-10",
+        "right": true,
+        "leak": false
+      },
+      "indexed": {
+        "answer": "gap",
+        "quote": null,
+        "recorded": null,
+        "right": false,
+        "leak": false
+      }
+    },
+    {
+      "asked": "2026-08-25",
+      "expected": "B30 v1",
+      "history": {
+        "answer": "B30 v1",
+        "quote": "From 1 September a bicycle space costs £12. Reserve before boarding.",
+        "recorded": "2026-08-20",
+        "right": true,
+        "leak": false
+      },
+      "travel_date_only": {
+        "answer": "B30 v3",
+        "quote": "From 15 August a bicycle space costs £8. Passengers who paid more will be refunded.",
+        "recorded": "2026-10-01",
+        "right": false,
+        "leak": true
+      },
+      "first_publication": {
+        "answer": "conflict",
+        "quote": null,
+        "recorded": null,
+        "right": false,
+        "leak": false
+      },
+      "indexed": {
+        "answer": "gap",
+        "quote": null,
+        "recorded": null,
+        "right": false,
+        "leak": false
+      }
+    },
+    {
+      "asked": "2026-09-10",
+      "expected": "B30 v2",
+      "history": {
+        "answer": "B30 v2",
+        "quote": "From 1 September a bicycle space costs £10. Reserve before boarding.",
+        "recorded": "2026-09-05",
+        "right": true,
+        "leak": false
+      },
+      "travel_date_only": {
+        "answer": "B30 v3",
+        "quote": "From 15 August a bicycle space costs £8. Passengers who paid more will be refunded.",
+        "recorded": "2026-10-01",
+        "right": false,
+        "leak": true
+      },
+      "first_publication": {
+        "answer": "conflict",
+        "quote": null,
+        "recorded": null,
+        "right": false,
+        "leak": false
+      },
+      "indexed": {
+        "answer": "gap",
+        "quote": null,
+        "recorded": null,
+        "right": false,
+        "leak": false
+      }
+    },
+    {
+      "asked": "2026-10-05",
+      "expected": "B30 v3",
+      "history": {
+        "answer": "B30 v3",
+        "quote": "From 15 August a bicycle space costs £8. Passengers who paid more will be refunded.",
+        "recorded": "2026-10-01",
+        "right": true,
+        "leak": false
+      },
+      "travel_date_only": {
+        "answer": "B30 v3",
+        "quote": "From 15 August a bicycle space costs £8. Passengers who paid more will be refunded.",
+        "recorded": "2026-10-01",
+        "right": true,
+        "leak": false
+      },
+      "first_publication": {
+        "answer": "B30 v3",
+        "quote": "From 15 August a bicycle space costs £8. Passengers who paid more will be refunded.",
+        "recorded": "2026-10-01",
+        "right": true,
+        "leak": false
+      },
+      "indexed": {
+        "answer": "B30 v3",
+        "quote": "From 15 August a bicycle space costs £8. Passengers who paid more will be refunded.",
+        "recorded": "2026-10-01",
+        "right": true,
+        "leak": false
+      }
+    }
+  ],
+  "measures": {
+    "history": {
+      "ticket_wrong": 0,
+      "ticket_leaks": 0,
+      "earlier_questions_wrong": 0,
+      "earlier_questions_leaks": 0
+    },
+    "travel_date_only": {
+      "ticket_wrong": 3,
+      "ticket_leaks": 3,
+      "earlier_questions_wrong": 6,
+      "earlier_questions_leaks": 4
+    },
+    "first_publication": {
+      "ticket_wrong": 2,
+      "ticket_leaks": 0,
+      "earlier_questions_wrong": 0,
+      "earlier_questions_leaks": 0
+    },
+    "indexed": {
+      "ticket_wrong": 3,
+      "ticket_leaks": 0,
+      "earlier_questions_wrong": 10,
+      "earlier_questions_leaks": 0
+    }
+  },
+  "reindex_changes": {
+    "history": {
+      "no_reindex_events": 0,
+      "without_the_12_september_reindex": 0,
+      "extra_reindex_on_each_answer_day": 0
+    },
+    "travel_date_only": {
+      "no_reindex_events": 0,
+      "without_the_12_september_reindex": 0,
+      "extra_reindex_on_each_answer_day": 0
+    },
+    "first_publication": {
+      "no_reindex_events": 0,
+      "without_the_12_september_reindex": 0,
+      "extra_reindex_on_each_answer_day": 0
+    },
+    "indexed": {
+      "no_reindex_events": 5,
+      "without_the_12_september_reindex": 4,
+      "extra_reindex_on_each_answer_day": 0
+    }
+  },
+  "late_correction": {
+    "history": {
+      "changed_by_late_correction": 0
+    },
+    "travel_date_only": {
+      "changed_by_late_correction": 3
+    },
+    "first_publication": {
+      "changed_by_late_correction": 2
+    },
+    "indexed": {
+      "changed_by_late_correction": 0
+    }
+  },
+  "audit": [
+    {
+      "id": "A1",
+      "asked": "2026-08-10",
+      "quoted": "B21 v1",
+      "correct_on_the_day": "B21 v1",
+      "contemporaneous": "right",
+      "archive_on_review_day": "B30 v3",
+      "retrospective": "wrong"
+    },
+    {
+      "id": "A2",
+      "asked": "2026-08-25",
+      "quoted": "B30 v1",
+      "correct_on_the_day": "B30 v1",
+      "contemporaneous": "right",
+      "archive_on_review_day": "B30 v3",
+      "retrospective": "wrong"
+    },
+    {
+      "id": "A3",
+      "asked": "2026-09-10",
+      "quoted": "B30 v2",
+      "correct_on_the_day": "B30 v2",
+      "contemporaneous": "right",
+      "archive_on_review_day": "B30 v3",
+      "retrospective": "wrong"
+    },
+    {
+      "id": "A4",
+      "asked": "2026-09-11",
+      "quoted": "B30 v1",
+      "correct_on_the_day": "B30 v2",
+      "contemporaneous": "wrong",
+      "archive_on_review_day": "B30 v3",
+      "retrospective": "wrong"
+    }
+  ],
+  "audit_score": {
+    "contemporaneous": {
+      "right": 3,
+      "wrong": 1
+    },
+    "retrospective_on_2026-10-05": {
+      "right": 0,
+      "wrong": 4
+    }
+  },
+  "b30_versions": [
+    {
+      "version": 1,
+      "recorded": "2026-08-20",
+      "from": "2026-09-01",
+      "to": null,
+      "text": "From 1 September a bicycle space costs £12. Reserve before boarding.",
+      "reason": null
+    },
+    {
+      "version": 2,
+      "recorded": "2026-09-05",
+      "from": "2026-09-01",
+      "to": null,
+      "text": "From 1 September a bicycle space costs £10. Reserve before boarding.",
+      "reason": "The £12 notice was a typing error."
+    },
+    {
+      "version": 3,
+      "recorded": "2026-10-01",
+      "from": "2026-08-15",
+      "to": null,
+      "text": "From 15 August a bicycle space costs £8. Passengers who paid more will be refunded.",
+      "reason": "The fare was cut retroactively."
+    }
+  ],
+  "b21_versions": [
+    {
+      "version": 1,
+      "recorded": "2026-05-10",
+      "from": "2026-06-01",
+      "to": "2026-08-15",
+      "text": "A bicycle space costs £9. Reserve before boarding.",
+      "reason": null,
+      "end_recorded": "2026-10-01"
+    }
+  ],
+  "events_in_log": 42
+}
