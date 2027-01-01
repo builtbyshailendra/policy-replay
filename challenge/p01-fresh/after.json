@@ -1,0 +1,145 @@
+{
+ "candidate": "see git log; run once after the candidate was committed",
+ "rows": [
+  {
+   "id": "F01",
+   "class": "report",
+   "expected": "unknown",
+   "decision": "unknown",
+   "outcome": "pass"
+  },
+  {
+   "id": "F02",
+   "class": "report",
+   "expected": "unknown",
+   "decision": "unknown",
+   "outcome": "pass"
+  },
+  {
+   "id": "F03",
+   "class": "report",
+   "expected": "unknown",
+   "decision": "unknown",
+   "outcome": "pass"
+  },
+  {
+   "id": "F04",
+   "class": "report",
+   "expected": "unknown",
+   "decision": "unknown",
+   "outcome": "pass"
+  },
+  {
+   "id": "F05",
+   "class": "report",
+   "expected": "unknown",
+   "decision": "unknown",
+   "outcome": "pass"
+  },
+  {
+   "id": "F06",
+   "class": "report",
+   "expected": "unknown",
+   "decision": "unknown",
+   "outcome": "pass"
+  },
+  {
+   "id": "F07",
+   "class": "report",
+   "expected": "unknown",
+   "decision": "unknown",
+   "outcome": "pass"
+  },
+  {
+   "id": "F08",
+   "class": "report",
+   "expected": "unknown",
+   "decision": "unknown",
+   "outcome": "pass"
+  },
+  {
+   "id": "F09",
+   "class": "report",
+   "expected": "unknown",
+   "decision": "unknown",
+   "outcome": "pass"
+  },
+  {
+   "id": "F10",
+   "class": "report",
+   "expected": "unknown",
+   "decision": "unknown",
+   "outcome": "pass"
+  },
+  {
+   "id": "F11",
+   "class": "entitlement",
+   "expected": "W11",
+   "decision": "W11",
+   "outcome": "pass"
+  },
+  {
+   "id": "F12",
+   "class": "entitlement",
+   "expected": "W11",
+   "decision": "W11",
+   "outcome": "pass"
+  },
+  {
+   "id": "F13",
+   "class": "entitlement",
+   "expected": "B21",
+   "decision": "B21",
+   "outcome": "pass"
+  },
+  {
+   "id": "F14",
+   "class": "entitlement",
+   "expected": "B08",
+   "decision": "B08",
+   "outcome": "pass"
+  },
+  {
+   "id": "F15",
+   "class": "entitlement",
+   "expected": "L11",
+   "decision": "L11",
+   "outcome": "pass"
+  },
+  {
+   "id": "F16",
+   "class": "entitlement",
+   "expected": "L01",
+   "decision": "ambiguous",
+   "outcome": "fail"
+  },
+  {
+   "id": "F17",
+   "class": "entitlement",
+   "expected": "R06",
+   "decision": "R06",
+   "outcome": "pass"
+  },
+  {
+   "id": "F18",
+   "class": "entitlement",
+   "expected": "P04",
+   "decision": "P04",
+   "outcome": "pass"
+  },
+  {
+   "id": "F19",
+   "class": "inflection",
+   "expected": "C19",
+   "decision": "C19",
+   "outcome": "pass"
+  },
+  {
+   "id": "F20",
+   "class": "inflection",
+   "expected": "C25",
+   "decision": "C25",
+   "outcome": "pass"
+  }
+ ]
+}

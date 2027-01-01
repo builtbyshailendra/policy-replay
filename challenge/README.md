@@ -61,21 +61,36 @@ The indexed date is a poor stand-in. Its view keeps today's end dates, and it mi
 
 Limits: the publication dates are made up, the 12 cases reuse known wording, and one person wrote both the rules and the answers.
 
-# The wrong-quote fix, and whether it generalises
+# A first fix that didn't generalise (dropped)
 
-Written 1 Jan 2027. The three wrong quotes (X23, X27, X28) share a cause: the question names a covered topic but asks something else. The fix is data only. `data/training.json` gets a sixth label, `other`, with six examples written from those three cases (damage, left luggage, compensation). A question nearest to `other` has no topic anchor to authorise an answer, so it is handed off. `policy.py` and the browser engine are unchanged.
+On 1 January 2027 a sixth training label, `other`, with six examples written from X23, X27 and X28, fixed those three cases and kept every earlier result. Run once on 11 held-back cases written before it (`heldback/`), it cut wrong quotes only from 6 to 4 of 6. On the four problem reports in a separate frozen discovery set (X15 to X18 there, such as "The Wi-Fi login screen keeps looping."), it fixed none. It memorised its examples, so it was removed. `heldback/after-fix.json` and `after-fix.json` keep what it scored.
 
-Before the fix, 11 held-back cases were written and committed (`heldback/cases.json`, commit 40b7363): six out-of-scope questions in new words (theft, lost property, a complaint, an injury, station parking) and five in-scope controls containing words a fix might wrongly block. The fix was then tuned only on development cases and run once on the held-back set.
+# When a correct quote is a bad answer
 
-| Set | Before | After |
+A passenger whose Wi-Fi login keeps looping doesn't need to hear that Wi-Fi is included. The quote is real and current, and it still doesn't help.
+
+Two general rules, in `policy.py` and the browser engine alike, with no topic phrases:
+
+- **A report isn't a question.** A sentence of four or more words that opens with a subject word (a, the, my, I, someone...), has no question mark and asks for nothing (no need, want, please...) reports something that happened. No rule is quoted; it goes to a person.
+- **Inflected verbs count.** An -ing or -ed form maps onto a known topic word: switching to switch, amending to amend, moved to move.
+
+Each rule had a failing test first (`test_answerability.py`), written from the frozen discovery set's wording. 20 fresh cases were then frozen before any code changed (`p01-fresh/cases.json`, commit 7fef108) and run once after the candidate was committed (`p01-fresh/after.json`).
+
+| Set | Before (a5f7fa4) | After |
 |---|---:|---:|
-| Released 24 cases (date-aware) | 24 | 24 |
-| 16 language probes | 16 | 16 |
-| 28 challenge cases (date-aware), now development | 20 | 23 |
-| Held-back out-of-scope, answered correctly | 0 of 6 | 1 of 6 |
-| Held-back out-of-scope, wrong rule quoted | 6 of 6 | 4 of 6 |
-| Held-back controls still answered | 4 of 5 | 4 of 5 |
+| Released 24 cases, date-aware | 24 | 24 |
+| 16 language probes, date-aware | 16 | 16 |
+| Latest-index control: 24 cases / 16 probes | 16 / 13 | 16 / 13 |
+| Frozen discovery set (20), date-aware, now development | 15 | 20 |
+| **Fresh P01 cases (20), run once** | **9** | **19** |
+| of which problem reports handed off | 2 of 10 | 10 of 10 |
+| of which entitlement questions answered | 7 of 8 | 7 of 8 |
+| of which inflected verbs answered | 0 of 2 | 2 of 2 |
 
-The fix mostly memorises. It catches station parking (H06, close to "left luggage at the station") and turns the injured-dog question (H05) into a handoff, though for the wrong reason. Theft, lost property, a Wi-Fi complaint and a lost-property office still get a quoted rule. H07 ("bike space if I board at the station") was an unnecessary handoff before the fix and still is.
+No entitlement question lost its answer. The one miss, "How many bags come with a ticket?" (F16), was a near-tie handoff before the change too.
 
-So a keyword classifier cannot recognise a new kind of problem from a few examples. The honest options are a reject class trained on many real out-of-scope questions, or a second check that the quoted rule answers what was asked. Both need real questions, which this project does not have. The held-back cases are now development cases too; `heldback/after-fix.json` keeps the single run.
+What it still gets wrong:
+
+- **A report phrased as a question is still quoted.** "My bicycle was damaged in the rack, who do I contact?" gets the £9 fare, and so do the held-back theft and lost-property questions. The rule only looks at the form of the sentence.
+- **The fresh reports share the form the rule looks for.** They were written before the code, but by someone who knew the failure, so 10 of 10 is an upper bound.
+- **A noun phrase that opens with "the" or "my" and has four words or more**, such as "My bike fee on Coast", would be handed off. None of the 98 earlier entries looks like that, but real users might type it.

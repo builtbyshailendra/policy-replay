@@ -18,7 +18,7 @@ Use **Link to this example** to share a built-in case, such as [two conflicting 
 
 ## What the system does
 
-A small supervised text classifier fits a vocabulary and inverse document frequencies on [64 labeled questions](data/training.json), six of them labelled `other` so that off-topic questions are handed off (see [the challenge notes](challenge/README.md)). It normalizes common variants, compares binary TF-IDF vectors by cosine similarity, then chooses the nearest example per class. A low score, near tie, missing topic word or multiple topics triggers a handoff. The [browser](docs/engine.js) runs the model locally with the same weights as Python. There is no remote inference call.
+A small supervised text classifier fits a vocabulary and inverse document frequencies on [58 labeled questions](data/training.json). It normalizes common variants, compares binary TF-IDF vectors by cosine similarity, then chooses the nearest example per class. A low score, near tie, missing topic word or multiple topics triggers a handoff, and so does a sentence that reports something that happened rather than asking (see [when a correct quote is a bad answer](challenge/README.md#when-a-correct-quote-is-a-bad-answer)). The [browser](docs/engine.js) runs the model locally with the same weights as Python. There is no remote inference call.
 
 Some words need context. “Can I switch seats?” and “Can I switch trains?” look similar to the classifier. Only the second question has enough evidence for the booking policy. Both engines run the same [16 language probes](data/probes.json) to check cases like this. These development checks are separate from the 24 scored cases.
 
